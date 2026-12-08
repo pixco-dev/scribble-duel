@@ -797,6 +797,29 @@ function boxFree(x,y,w,h){
   for(let r=Math.floor(y/T);r<=Math.floor((y+h-1)/T);r++)for(let c=Math.floor(x/T);c<=Math.floor((x+w-1)/T);c++)if(solid(c,r))return false;
   return true;
 }
+function placeFree(x,y,w,h,face){
+  x=Math.max(4,Math.min(W-w-4,x));y=Math.max(4,Math.min(H-h-4,y));
+  if(boxFree(x,y,w,h))return[x,y];
+  const f=face||1;
+  for(const d of[0,40,80,120,160,220]){
+    for(const s of[1,-1]){
+      const nx=Math.max(4,Math.min(W-w-4,x+f*s*d));
+      if(boxFree(nx,y,w,h))return[nx,y];
+      const g=navAt(nx+w/2,y+h-8);if(g){const ny=g[1]*T-h;if(boxFree(nx,ny,w,h))return[nx,ny];}
+    }
+  }
+  const sp=level&&level.spawn?level.spawn[face&&face<0?1:0]:2;return[sp*T+T/2-w/2,9*T-h];
+}
+function placeSafe(p,x,y){
+  let nx=Math.max(2,Math.min(W-p.w-2,x)),ny=y;
+  if(boxFree(nx,ny,p.w,p.h)){p.x=nx;p.y=ny;return true;}
+  for(const ox of[0,-48,48,-96,96,-140,140,-20,20])for(const oy of[0,-8,8,-16,16,-32,32]){
+    const tx=Math.max(2,Math.min(W-p.w-2,nx+ox)),ty=ny+oy;
+    if(boxFree(tx,ty,p.w,p.h)){p.x=tx;p.y=ty;return true;}
+  }
+  const sx=level.spawn[p.i]*T+T/2-p.w/2,sy=9*T-p.h;
+  p.x=Math.max(2,Math.min(W-p.w-2,sx));p.y=sy;return false;
+}
 
 /* ---------- 상태 ---------- */
 let state='title',paused=false,time=0,timeScale=1,slowT=0,hitstop=0,shakeT=0,shakeM=0;
@@ -943,7 +966,7 @@ function koRespawn(p){
   if(mode==='coin')dropCoins(p,Math.floor(score[p.i]/2),fell);
   if(mode==='coop')p.respawnT=5;
 }
-function respawn(p){const u=p.ult;p.reset(level.spawn[p.i],p.i?-1:1);p.ult=u;p.inv=1.5;fx('spawn',p.cx,p.cy);sfx('spawn',.5);}
+function respawn(p){const u=isTrain()?100:p.ult;p.reset(level.spawn[p.i],p.i?-1:1);p.ult=u;if(isTrain()){p.spCd=0;p.sp2Cd=0;}p.inv=1.5;fx('spawn',p.cx,p.cy);sfx('spawn',.5);}
 function kickoff(){
   for(const p of players){const u=p.ult;p.reset(level.spawn[p.i],p.i?-1:1);p.ult=u;}
   resetBall();shots=[];zones=[];timers=[];bolts=[];goalT=0;state='count';countT=2;lastN=3;
@@ -1037,10 +1060,17 @@ class Player{
   }
   get cx(){return this.x+this.w/2}get cy(){return this.y+this.h/2}
   moveX(dx){
-    this.x+=dx;const r0=Math.floor(this.y/T),r1=Math.floor((this.y+this.h-1)/T);
-    if(dx>0){const c=Math.floor((this.x+this.w)/T);for(let r=r0;r<=r1;r++)if(solid(c,r)){this.x=c*T-this.w;this.vx=Math.min(0,this.vx);return true;}}
-    else if(dx<0){const c=Math.floor(this.x/T);for(let r=r0;r<=r1;r++)if(solid(c,r)){this.x=(c+1)*T;this.vx=Math.max(0,this.vx);return true;}}
-    return false;
+    if(!dx)return false;
+    // sub-step so fast dashes (일섬 등) cannot tunnel through a wall tile
+    let left=dx,hit=false;
+    while(left!==0){
+      const step=Math.abs(left)>T-1?Math.sign(left)*(T-1):left;
+      this.x+=step;left-=step;
+      const r0=Math.floor(this.y/T),r1=Math.floor((this.y+this.h-1)/T);
+      if(step>0){const c=Math.floor((this.x+this.w)/T);for(let r=r0;r<=r1;r++)if(solid(c,r)){this.x=c*T-this.w;this.vx=Math.min(0,this.vx);return true;}}
+      else{const c=Math.floor(this.x/T);for(let r=r0;r<=r1;r++)if(solid(c,r)){this.x=(c+1)*T;this.vx=Math.max(0,this.vx);return true;}}
+    }
+    return hit;
   }
   moveY(dy){
     const prevBottom=this.y+this.h;this.y+=dy;const wasGround=this.ground;this.ground=false;this.onPlat=null;
@@ -1358,7 +1388,7 @@ class Player{
       this.inv=Math.max(this.inv,1.8);tg.stun=Math.max(tg.stun,1.5);tg.vx=0;tg.vy=0;const hold={x:tg.x,y:tg.y};
       zones.push({type:'senbon',owner:this,tg,t:1.35,max:1.35,hold,seed:Math.random()*1e4|0});this.invisT=Math.max(this.invisT,1.25);this.bladeFx=1.4;sfx('whirl',.8,1.6);
       for(const [k,tt] of [[0,.3],[1,.7]])later(tt,()=>{if(tg.dead)return;tg.inv=0;hit(tg,1,0,-40,tg.cx+(k%2?40:-40),true);tg.stun=Math.max(tg.stun,.6);sfx('slash',.6,1.3+k*.1);shake(.1,4);});
-      later(1.2,()=>{if(this.dead)return;this.x=tg.cx+f*70-this.w/2;this.y=tg.y+tg.h-this.h;this.vx=0;this.vy=0;if(!tg.dead){tg.inv=0;hit(tg,1,f*1000,-760,tg.cx-f*20,true);}sfx('slash',1,.9);shake(.35,12);hitstop=.08;this.bladeFx=.5;
+      later(1.2,()=>{if(this.dead)return;const[nx,ny]=placeFree(tg.cx+f*70-this.w/2,tg.y+tg.h-this.h,this.w,this.h,f);this.x=nx;this.y=ny;this.vx=0;this.vy=0;if(!tg.dead){tg.inv=0;hit(tg,1,f*1000,-760,tg.cx-f*20,true);}sfx('slash',1,.9);shake(.35,12);hitstop=.08;this.bladeFx=.5;
         zones.push({type:'iaiLine',x0:tg.cx-f*160,x1:tg.cx+f*160,y:tg.cy,t:.6,max:.6,owner:this,big:true});});
       return;}
     const id=this.ch.id,f=this.face;this.ult=0;this.invisT=0;
@@ -2833,7 +2863,8 @@ function drawHud(){
       text(bs[0].bossName+(en?'  (분노)':''),W/2,92,26,en?'#e8505b':INK);ctx.fillStyle=PAPER;ctx.fillRect(bx,108,bw,16);ctx.fillStyle=en?'#e8505b':'#b85cc8';ctx.fillRect(bx,108,bw*hp/mx,16);ctx.lineWidth=3;ctx.strokeStyle=INK;ctx.strokeRect(bx,108,bw,16);
       if(bs.length>1)ctx.fillStyle=INK,ctx.fillRect(bx+bw*bs[0].maxHp/mx-1.5,108,3,16);}
   }
-  else{text(`${score[0]} : ${score[1]}`,W/2,30,48,INK);text('먼저 '+SOCCER_GOAL+'골',W/2,62,24,GREY);}
+  else if(isTrain()){text('훈련장',W/2,26,34,INK);text('스킬·궁 상시 준비 · 쓰러져도 다시 일어나요',W/2,56,22,GREY);}
+  else if(mode==='soccer'){text(`${score[0]} : ${score[1]}`,W/2,30,48,INK);text('먼저 '+SOCCER_GOAL+'골',W/2,62,24,GREY);}
 }
 function drawModeSelect(){
   ctx.fillStyle='rgba(239,239,236,.75)';ctx.fillRect(0,0,W,H);
@@ -2848,7 +2879,7 @@ function drawModeSelect(){
     if(m.id==='soccer')drawBall(cx,y+86+b,36,time*(sel?2:0));
     if(m.id==='chaos'){drawCW('leek',cx-40,y+90+b,.9,-.5);drawCW('fish',cx+40,y+90-b,.9,.5);drawCW('toyhammer',cx,y+82+b,.95,0);}
     if(m.id==='coop'){drawCharIcon(CHARS[0],cx-34,y+88+b,.8);drawCharIcon(CHARS[1],cx+34,y+88-b,.8);}
-    if(m.id==='train'){ctx.save();ctx.translate(cx,y+86+b);ctx.rotate(-.35);img('item_sword',-40,-40,80,80);ctx.restore();text('연습',cx,y+130+b,22,GREY);}
+    if(m.id==='train'){const blade=CHARS.find(c=>c.id==='blade')||CHARS[0];drawCharIcon(blade,cx,y+92+b,1.15);}
     text(m.name,cx,y+170,36,INK);
     wrapText(m.desc,x+18,y+214,cw-36,21,'#444440',28);
   });
@@ -2910,9 +2941,10 @@ function drawControls(){
 }
 function drawSelect(){
   boilText('캐릭터 고르기',W/2,36,54,INK);
-  text('모드: '+MODES.find(m=>m.id===mode).name,20,22,24,INK,'left',true,700);
-  if(isTrain())text('스킬 상시 준비 · Esc 나가기',W/2,22,22,GREY,'center',true,400);
-  if(!TOUCH.on)text('Esc 처음 화면으로',W-20,22,22,'#555550','right',true,400);
+  if(isTrain())text('훈련장 · 스킬 상시 준비',20,22,24,INK,'left',true,700);
+  else text('모드: '+MODES.find(m=>m.id===mode).name,20,22,24,INK,'left',true,700);
+  if(!TOUCH.on)text(isTrain()?'Esc 나가기':'Esc 처음 화면으로',W-20,22,22,'#555550','right',true,400);
+  else if(isTrain())text('뒤로 나가기',W-20,22,22,'#555550','right',true,400);
   const cols=16,cw=74,gap=4,x0=(W-(cw*cols+gap*(cols-1)))/2,ch=112,pos=k=>[x0+(k%cols)*(cw+gap),68+Math.floor(k/cols)*(ch+8)];
   CHARS.forEach((c,k)=>{
     const [x,y0]=pos(k),hov=pick.filter(s=>s.cur===k),locked=pick.some(s=>s.lock&&s.cur===k);
