@@ -273,11 +273,11 @@ CHARS.push(
   {id:'ice',name:'꽁꽁이',body:'n_ice',hand:'Red',baseSkin:3,color:'#1aa9bb',spd:1,jump:1,weight:1.05,cd:3,sp:'얼음탄'},
   {id:'bubble',name:'퐁퐁이',body:'n_bubble',hand:'Purple',baseSkin:3,color:'#3aa6dd',spd:1,jump:1.05,weight:.9,cd:4.5,sp:'비눗방울'},
   {id:'hammer',name:'쾅쾅이',body:'n_hammer',hand:'Anvil',color:'#6e7482',spd:.95,jump:.98,weight:1.35,cd:4,sp:'모루 찍기'},
-  {id:'blade',name:'쓱싹이',body:'n_blade',hand:'Red',color:'#2eb2a6',spd:1.03,jump:1,weight:.95,cd:4.2,sp:'일섬'}
+  {id:'blade',name:'쓱싹이',body:'n_blade',hand:'Red',color:'#2eb2a6',spd:1.22,jump:1.02,weight:1,cd:4.2,sp:'일섬',desc:'칼을 쓰는 근접 캐릭터. 검·곡도를 주우면 이도류!'}
 );
-Object.assign(SK1,{blade:'자세를 잡고 앞으로 쓱 지나감, 지나간 자리가 뒤늦게 베임 (2)',spike:'가시 3개를 부채꼴로 발사',star:'높이 솟구치며 위를 쳐올림 (2)',heart:'하트 1칸 회복 (13초마다)',hex:'1.6초 방어막, 탄 반사',cloud:'2.5초 두둥실 떠다니기 (이단 점프)',drop:'물살을 타고 미끄러지며 들이받기 (2)',clock:'가까운 상대의 시간을 3초 동안 느리게',zoom:'3초간 빨라지고 부딪힌 상대를 날림 (1)',twist:'꼬이며 날아가는 나선탄, 맞으면 내 쪽으로 끌려옴 (1)',bubble:'맞은 상대를 방울에 가둬 띄움. 1초 뒤 펑 (1)',hammer:'꾹 눌러 힘을 모았다가 뛰어올라 내려찍음 (1→2→3)',fire:'불꽃을 쏨 (1)',ice:'맞으면 0.7초 얼어붙음 (1)',pen:'발 밑이나 앞쪽 위에 발판 3칸을 그림 (5초)',clone:'6초 동안 분신을 세움: 내 공격을 따라 하고, 가까운 상대를 때리고, 사라질 때 터짐 (1)',rock:'살짝 떠오르며 2.8초간 단단해짐. 넉백 거의 없음, 대미지 -1'});
-Object.assign(SK2,{blade:['받아치기','0.4초 칼을 세움, 맞으면 막고 반격 (2)',6],spike:['가시 덫','밟으면 터지는 덫 설치 (2)',5],star:['섬광','주변 상대를 1초 동안 멈춤',6],heart:['하트 화살','맞으면 잠깐 못 움직임 (1)',6.5],hex:['육각 벽','눈앞에 상자 벽을 세움',5],cloud:['비구름','상대 위로 작은 벼락 2번 (1)',5],drop:['물대포','멀리 밀어내는 물줄기 (1)',3.5],clock:['되감기','2초 전에 있던 자리로 돌아감',6],zoom:['슝 돌파','앞으로 순식간에 지나가며 모두 2 대미지',3.5],twist:['꽈배기 채찍','휘감아서 앞의 상대를 끌어당기고 잠깐 묶음 (2)',3.5],bubble:['거품 방패','2초 동안 공격 한 번을 막아줌',5],hammer:['모루 떨구기','상대 머리 위로 모루가 떨어짐 (2). 맞으면 기절',5],fire:['화염 방사','앞으로 불을 뿜어 최대 2번 (1+1), 두 번째에 밀쳐냄',4.5],ice:['얼음 가시','앞으로 얼음 가시가 줄지어 솟음, 공중에서도 가능 (2)',4.5],pen:['잉크 뿌리기','먹칠 +34, 잠깐 느려짐. 100이면 터짐 (3)',3],clone:['자리 바꾸기','분신과 자리를 바꿈. 분신이 없으면 상대와',5],rock:['바위 굴리기','큰 바위를 굴려 보냄. 벽에 한 번 튕김 (2)',4]});
-Object.assign(ULT,{blade:['천 번 베기','앞 상대를 묶고 연속 베기, 마지막에 크게 날림 (1×3)'],spike:['별똥별','하늘에서 가시 10개가 쏟아짐'],star:['유성우','터지는 별 6개가 떨어짐'],heart:['사랑의 힘','하트 1칸 회복, 방패, 1초 보호막'],hex:['요새','3.5초 방어막 + 5초간 공격 강화'],cloud:['폭풍','양쪽으로 회오리 2개'],drop:['해일','큰 파도가 상대를 쓸어감 (2)'],clock:['시간 정지','상대를 1.8초 동안 완전히 멈춤'],zoom:['음속 돌파','4초간 초고속, 닿을 때마다 2 대미지'],twist:['나선 폭풍','3초 동안 세 갈래로 도는 나선 탄막 (1)'],bubble:['방울 태풍','2.8초 동안 거센 바람이 방울을 싣고 불어옴. 갇히면 멀리 날아감 (1)'],hammer:['쿵쾅 3단 찍기','상대에게 3번 뛰어들어 내려찍음 (1+1+2)'],fire:['대폭발','잠깐 모은 뒤 주변을 크게 터뜨림 (3)'],ice:['눈보라','모든 상대 3초 느려짐 (1)'],pen:['먹칠','낙서로 덮어 먹칠 +70, 무기, 방패, 버프를 지움'],clone:['분신 습격','분신 셋이 차례로 덤벼들고 마지막에 크게 날림 (2)'],rock:['대지 분쇄','내려찍기: 가까우면 3, 멀면 2. 바위가 쏟아짐']});
+Object.assign(SK1,{blade:'잠깐 자세를 잡고 앞으로 약 255px 돌진. 경로의 적은 뒤늦게 베임 (2)',spike:'가시 3개를 부채꼴로 발사',star:'높이 솟구치며 위를 쳐올림 (2)',heart:'하트 1칸 회복 (13초마다)',hex:'1.6초 방어막, 탄 반사',cloud:'2.5초 두둥실 떠다니기 (이단 점프)',drop:'물살을 타고 미끄러지며 들이받기 (2)',clock:'가까운 상대의 시간을 3초 동안 느리게',zoom:'3초간 빨라지고 부딪힌 상대를 날림 (1)',twist:'꼬이며 날아가는 나선탄, 맞으면 내 쪽으로 끌려옴 (1)',bubble:'맞은 상대를 방울에 가둬 띄움. 1초 뒤 펑 (1)',hammer:'꾹 눌러 힘을 모았다가 뛰어올라 내려찍음 (1→2→3)',fire:'불꽃을 쏨 (1)',ice:'맞으면 0.7초 얼어붙음 (1)',pen:'발 밑이나 앞쪽 위에 발판 3칸을 그림 (5초)',clone:'6초 동안 분신을 세움: 내 공격을 따라 하고, 가까운 상대를 때리고, 사라질 때 터짐 (1)',rock:'살짝 떠오르며 2.8초간 단단해짐. 넉백 거의 없음, 대미지 -1'});
+Object.assign(SK2,{blade:['받아치기','0.4초 칼을 세움, 맞으면 막고 반격 (2). 투사체도 튕김',6],spike:['가시 덫','밟으면 터지는 덫 설치 (2)',5],star:['섬광','주변 상대를 1초 동안 멈춤',6],heart:['하트 화살','맞으면 잠깐 못 움직임 (1)',6.5],hex:['육각 벽','눈앞에 상자 벽을 세움',5],cloud:['비구름','상대 위로 작은 벼락 2번 (1)',5],drop:['물대포','멀리 밀어내는 물줄기 (1)',3.5],clock:['되감기','2초 전에 있던 자리로 돌아감',6],zoom:['슝 돌파','앞으로 순식간에 지나가며 모두 2 대미지',3.5],twist:['꽈배기 채찍','휘감아서 앞의 상대를 끌어당기고 잠깐 묶음 (2)',3.5],bubble:['거품 방패','2초 동안 공격 한 번을 막아줌',5],hammer:['모루 떨구기','상대 머리 위로 모루가 떨어짐 (2). 맞으면 기절',5],fire:['화염 방사','앞으로 불을 뿜어 최대 2번 (1+1), 두 번째에 밀쳐냄',4.5],ice:['얼음 가시','앞으로 얼음 가시가 줄지어 솟음, 공중에서도 가능 (2)',4.5],pen:['잉크 뿌리기','먹칠 +34, 잠깐 느려짐. 100이면 터짐 (3)',3],clone:['자리 바꾸기','분신과 자리를 바꿈. 분신이 없으면 상대와',5],rock:['바위 굴리기','큰 바위를 굴려 보냄. 벽에 한 번 튕김 (2)',4]});
+Object.assign(ULT,{blade:['천 번 베기','앞 상대를 묶고 연속 베기 후 큰 일격 (1×3). 없으면 큰 일섬 (2)'],spike:['별똥별','하늘에서 가시 10개가 쏟아짐'],star:['유성우','터지는 별 6개가 떨어짐'],heart:['사랑의 힘','하트 1칸 회복, 방패, 1초 보호막'],hex:['요새','3.5초 방어막 + 5초간 공격 강화'],cloud:['폭풍','양쪽으로 회오리 2개'],drop:['해일','큰 파도가 상대를 쓸어감 (2)'],clock:['시간 정지','상대를 1.8초 동안 완전히 멈춤'],zoom:['음속 돌파','4초간 초고속, 닿을 때마다 2 대미지'],twist:['나선 폭풍','3초 동안 세 갈래로 도는 나선 탄막 (1)'],bubble:['방울 태풍','2.8초 동안 거센 바람이 방울을 싣고 불어옴. 갇히면 멀리 날아감 (1)'],hammer:['쿵쾅 3단 찍기','상대에게 3번 뛰어들어 내려찍음 (1+1+2)'],fire:['대폭발','잠깐 모은 뒤 주변을 크게 터뜨림 (3)'],ice:['눈보라','모든 상대 3초 느려짐 (1)'],pen:['먹칠','낙서로 덮어 먹칠 +70, 무기, 방패, 버프를 지움'],clone:['분신 습격','분신 셋이 차례로 덤벼들고 마지막에 크게 날림 (2)'],rock:['대지 분쇄','내려찍기: 가까우면 3, 멀면 2. 바위가 쏟아짐']});
 CHARS.forEach(c=>{c.d1=SK1[c.id];[c.sp2,c.d2,c.cd2]=SK2[c.id];[c.ult,c.du]=ULT[c.id];});
 const SKINS=[null,['파랑','#3b86e8'],['남색','#4e5fb0'],['하늘','#22c3d6'],['청록','#1fa898'],['민트','#6fd6b0'],['연두','#9bcb3a'],['주황','#f39a2e'],['살구','#f2a98a'],['분홍','#ee6aae'],['자주','#b85cc8'],['갈색','#b07a55'],['회색','#8e949e']];
 function hexRgb(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
@@ -691,6 +691,7 @@ function genStage(){
   return st;
 }
 function pickStage(){
+  if(mode==='train'){lastStage=14;return 14;}
   let i;
   if(mode==='chaos'){const L=[10,11,12,13];do{i=L[Math.random()*L.length|0];}while(i===lastStage);lastStage=i;return i;}
   if(R0()<.25)i=GEN_STAGE;else{do{i=PLAY_STAGES[Math.random()*PLAY_STAGES.length|0];}while(i===lastStage&&PLAY_STAGES.length>1);}
@@ -810,16 +811,19 @@ const MODES=[
   {id:'crown',name:'왕관 쟁탈',desc:'왕관을 30초 먼저 쓰면 승리. 맞으면 떨어뜨려요.'},
   {id:'coin',name:'코인 모으기',desc:'90초 동안 동전을 더 많이 모으면 승리.'},
   {id:'soccer',name:'낙서 축구',desc:'공을 상대 골대에 넣어요. 먼저 5골이면 승리.'},
-  {id:'coop',name:'협동 생존',desc:'둘이 한 편이 되어 몰려오는 적을 막아요.'}
+  {id:'coop',name:'협동 생존',desc:'둘이 한 편이 되어 몰려오는 적을 막아요.'},
+  {id:'train',name:'훈련장',desc:'스킬·궁극기가 항상 준비됨. 쓰러져도 다시 일어나요. 결투장 고정.'}
 ];
 function isBattle(){return mode==='battle';}
+function isTrain(){return mode==='train';}
+function trainRefill(){if(!isTrain())return;for(const p of players){if(p.dead)continue;if(!p.charging)p.spCd=0;p.sp2Cd=0;p.ult=100;}}
 function mixHex(a,b,t){const pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);const ch=(sh)=>Math.round(((pa>>sh)&255)*(1-t)+((pb>>sh)&255)*t);return '#'+((1<<24)|(ch(16)<<16)|(ch(8)<<8)|ch(0)).toString(16).slice(1);}
 const FPAL={};function firePal(o){if(!o||!o.skin||!o.color)return['#ff8a3d','#ffd23f'];return FPAL[o.color]||(FPAL[o.color]=[o.color,mixHex(o.color,'#ffffff',.55)]);}
 function kbm(p){return mode==='chaos'?.45+(p.pct||0)/110:1;}
 const CROWN_GOAL=30,COIN_TIME=90,SOCCER_GOAL=5;
 let mode='battle',modeSel=0,score=[0,0],modeTimer=0,crown=null,coins=[],coinSpawnT=0,ball=null,goalT=0,goalBy=0,matchWinner=-1;
 function selAt(x,y){const cols=16,cw=74,gap=4,x0=(W-(cw*cols+gap*(cols-1)))/2,ch=112;for(let k=0;k<=CHARS.length;k++){const cx=x0+(k%cols)*(cw+gap),cy=68+Math.floor(k/cols)*(ch+8);if(x>=cx&&x<=cx+cw&&y>=cy&&y<=cy+ch)return k;}return -1;}
-function modeAt(x,y){const N=MODES.length,cw=192,gap=12,x0=(W-(cw*N+gap*(N-1)))/2;for(let k=0;k<N;k++){const cx=x0+k*(cw+gap);if(x>=cx&&x<=cx+cw&&y>=140&&y<=480)return k;}if(Math.abs(y-540)<30&&Math.abs(x-W/2)<260)return 99;return -1;}
+function modeAt(x,y){const N=MODES.length,cw=N>5?168:192,gap=N>5?10:12,x0=(W-(cw*N+gap*(N-1)))/2;for(let k=0;k<N;k++){const cx=x0+k*(cw+gap);if(x>=cx&&x<=cx+cw&&y>=140&&y<=480)return k;}if(Math.abs(y-540)<30&&Math.abs(x-W/2)<260)return 99;return -1;}
 const CPU_OPTS=['2P: 사람','2P: CPU'];
 function setCpuOpt(v){cpuOpt=(v+2)%2;cpu.on=cpuOpt>0;cpu.level=3;}
 function drawCrown(x,y,s){
@@ -1087,10 +1091,10 @@ class Player{
       if(Math.random()<.5)parts.push({k:'dot',c:this.color,x:this.cx-this.face*20,y:this.cy+(Math.random()-.5)*30,vx:-this.face*100,vy:0,g:0,r:5,life:.25,max:.25});
       if(ballOver(this.face>0?this.cx:this.cx-56,this.cy-24,56,40))kickBall(this.face*1250,-420);
       for(const f of foesOf(this))if(!this.dashHit.has(f)&&overlap(this.face>0?this.cx:this.cx-56,this.cy-24,56,40,f.x,f.y,f.w,f.h)){
-        this.dashHit.add(f);if(this.chain)f.inv=0;if(hit(f,(this.dashDmg||2)+(this.rageT>0?1:0),this.face*(this.pierce?520:this.dashDmg===1?340:880),this.pierce?-320:this.dashDmg===1?-200:-420,this.cx)&&!this.pierce&&!this.enemy&&mode!=='coop'){this.dashT=0;this.vx=-this.face*120;}
+        this.dashHit.add(f);if(this.chain)f.inv=0;if(hit(f,(this.dashDmg||2)+(this.rageT>0?1:0),this.face*(this.pierce?520:this.ttakSlap?960:this.dashDmg===1?340:880),this.pierce?-320:this.ttakSlap?-620:this.dashDmg===1?-200:-420,this.cx)){if(this.ttakSlap){f.flatT=Math.max(f.flatT,1.5);popText('딱!',f.cx,f.y-40,this.color,30);sfx('clang',.55,1.4);}if(!this.pierce&&!this.enemy&&mode!=='coop'){this.dashT=0;this.vx=-this.face*120;}}
       }
       if(this.moveX(this.vx*dt))this.dashT=0;
-      if(this.dashT<=0){this.vx*=.35;this.pierce=false;this.dashDmg=2;this.chain=false;}
+      if(this.dashT<=0){this.vx*=.35;this.pierce=false;this.dashDmg=2;this.chain=false;this.ttakSlap=false;}
       return;
     }
     if(this.rollT>0){
@@ -1205,7 +1209,7 @@ class Player{
   }
   special(foe){
     const id=this.ch.id;this.spCd=this.ch.cd;
-    if(id==='blade'){this.iaiT=.1;this.vx=0;sfx('whirl',.4,2);parts.push({k:'dot',c:'#ffffff',x:this.cx+this.face*20,y:this.cy-10,vx:0,vy:-40,g:0,r:6,life:.16,max:.16});return;}
+    if(id==='blade'){this.iaiT=.12;this.vx=0;sfx('whirl',.4,2);parts.push({k:'dot',c:'#ffffff',x:this.cx+this.face*20,y:this.cy-10,vx:0,vy:-40,g:0,r:6,life:.16,max:.16});return;}
     if(id==='hammer'){this.spCd=99;this.charging=true;this.chargeT=0;this.chargeFull=false;sfx('whirl',.4,.6);return;}
     if(id==='dash'){this.dashT=.22;this.dashHit=new Set();this.pierce=false;this.chain=false;this.dashDmg=2;sfx('dash',.7);fx('puff',this.cx-this.face*20,this.cy);}
     if(id==='blink'){
@@ -2178,7 +2182,7 @@ function startRound(){
   enemies=[];wave=0;kills=0;waveQueue=[];inBreak=false;waveBreak=0;bannerT=0;
   crown=mode==='crown'?{x:W/2,y:-20,vx:0,vy:0,holder:null,noPick:[0,0]}:null;coins=[];coinSpawnT=.5;modeTimer=COIN_TIME;goalT=0;ball=null;if(mode==='soccer')resetBall();
  items=[];shots=[];parts=[];tempBlocks=[];bolts=[];zones=[];timers=[];ultFx=null;clones=[];turrets=[];
-  players[0].reset(level.spawn[0],1);players[1].reset(level.spawn[1],-1);
+  players[0].reset(level.spawn[0],1);players[1].reset(level.spawn[1],-1);if(isTrain()){for(const p of players){p.spCd=0;p.sp2Cd=0;p.ult=100;}bannerT=2.4;bannerS='훈련장 · 스킬 상시 준비';}
   saw=level.saw?{...level.saw,x:level.saw.x0,a:0}:null;
   state='count';countT=3;lastN=4;timeScale=1;spawnT=1.2;winner=-1;
 }
@@ -2409,7 +2413,7 @@ function world(rdt,inp){
   zones=zones.filter(z=>z.t>0);
   for(const p of players){
     if(p.dead)continue;
-    if(state==='play')p.ult=Math.min(100,p.ult+dt*2.2*(p.ch.ultRate||1));
+    if(state==='play'){if(isTrain()){if(!p.charging)p.spCd=0;p.sp2Cd=0;p.ult=100;}else p.ult=Math.min(100,p.ult+dt*2.2*(p.ch.ultRate||1));}
     for(const foe of foesOf(p)){
       if(p.orbitT>0)for(let k=0;k<4;k++){const a=time*5+k*Math.PI/2,sx=p.cx+Math.cos(a)*80,sy=p.cy+Math.sin(a)*80;if(Math.hypot(foe.cx-sx,foe.cy-sy)<40)hit(foe,1,Math.sign(foe.cx-p.cx||1)*520,-380,sx,true);}
       if(p.bigT>0&&Math.hypot(foe.cx-p.cx,foe.cy-p.cy)<66)hit(foe,1,Math.sign(foe.cx-p.cx||1)*740,-380,p.cx,true);
@@ -2689,7 +2693,7 @@ function render(){
     else if(s.type==='pencil'){ctx.rotate(Math.atan2(s.vy,s.vx)+Math.PI/2);img('item_pencil',-26,-52,52,104);}
     else if(s.type==='ball'){ctx.rotate(Math.atan2(s.vy,s.vx));img('x_bullet',-18,-18,36,36);}
     else if(s.type==='star'){ctx.rotate(s.spin);img('star',-16,-16,32,32);}
-    else if(s.type==='saw'){ctx.rotate(s.spin*Math.sign(s.vx||1));img('sawblade',-22,-22,44,44);}
+        else if(s.type==='saw'){ctx.rotate(s.spin*Math.sign(s.vx||1));img('sawblade',-22,-22,44,44);}
     else if(s.type==='pot'){if(s.meteor){ctx.rotate(s.spin*2);img('star',-22,-22,44,44);if(Math.random()<.5)parts.push({k:'dot',c:'#ffd23f',x:s.x,y:s.y-10,vx:0,vy:-40,g:0,r:4,life:.3,max:.3});}else{ctx.rotate(s.spin*.3);img('pottery',-18,-18,36,36);}}
     else if(s.type==='helix'||s.type==='swirl'){ctx.rotate(s.spin*3);styled(()=>{ctx.beginPath();ctx.arc(0,0,9,0,7);},'#b07a55',.5);ctx.beginPath();ctx.arc(0,0,4.5,0,4.2);ctx.lineWidth=2.5;ctx.strokeStyle='#ffffff';ctx.stroke();}
     else if(s.type==='fireball'){const FP=firePal(s.owner);const fl=Math.sin(time*40)*2;ctx.rotate(Math.atan2(s.vy,s.vx));styled(()=>{ctx.beginPath();ctx.moveTo(14,0);ctx.quadraticCurveTo(12,12+fl,-6,11);ctx.quadraticCurveTo(-30,4,-36,0);ctx.quadraticCurveTo(-30,-4,-6,-11);ctx.quadraticCurveTo(12,-12-fl,14,0);ctx.closePath();},FP[0],.55);
@@ -2834,7 +2838,7 @@ function drawHud(){
 function drawModeSelect(){
   ctx.fillStyle='rgba(239,239,236,.75)';ctx.fillRect(0,0,W,H);
   boilText('모드 고르기',W/2,70,80,INK);
-  const N=MODES.length,cw=192,gap=12,x0=(W-(cw*N+gap*(N-1)))/2,y=140,h=340;
+  const N=MODES.length,cw=N>5?168:192,gap=N>5?10:12,x0=(W-(cw*N+gap*(N-1)))/2,y=140,h=340;
   MODES.forEach((m,k)=>{
     const x=x0+k*(cw+gap),sel=k===modeSel,cx=x+cw/2,b=sel&&!REDUCED?Math.sin(time*5)*-5:0;
     sketchRect(x,y,cw,h,sel?'#ffffff':'#f7f7f4',sel?4:2.5,70+k);if(sel)img('ui_select',x-10,y-10,cw+20,h+20);
@@ -2844,6 +2848,7 @@ function drawModeSelect(){
     if(m.id==='soccer')drawBall(cx,y+86+b,36,time*(sel?2:0));
     if(m.id==='chaos'){drawCW('leek',cx-40,y+90+b,.9,-.5);drawCW('fish',cx+40,y+90-b,.9,.5);drawCW('toyhammer',cx,y+82+b,.95,0);}
     if(m.id==='coop'){drawCharIcon(CHARS[0],cx-34,y+88+b,.8);drawCharIcon(CHARS[1],cx+34,y+88-b,.8);}
+    if(m.id==='train'){ctx.save();ctx.translate(cx,y+86+b);ctx.rotate(-.35);img('item_sword',-40,-40,80,80);ctx.restore();text('연습',cx,y+130+b,22,GREY);}
     text(m.name,cx,y+170,36,INK);
     wrapText(m.desc,x+18,y+214,cw-36,21,'#444440',28);
   });
@@ -2906,6 +2911,7 @@ function drawControls(){
 function drawSelect(){
   boilText('캐릭터 고르기',W/2,36,54,INK);
   text('모드: '+MODES.find(m=>m.id===mode).name,20,22,24,INK,'left',true,700);
+  if(isTrain())text('스킬 상시 준비 · Esc 나가기',W/2,22,22,GREY,'center',true,400);
   if(!TOUCH.on)text('Esc 처음 화면으로',W-20,22,22,'#555550','right',true,400);
   const cols=16,cw=74,gap=4,x0=(W-(cw*cols+gap*(cols-1)))/2,ch=112,pos=k=>[x0+(k%cols)*(cw+gap),68+Math.floor(k/cols)*(ch+8)];
   CHARS.forEach((c,k)=>{
@@ -2934,7 +2940,7 @@ function drawSelect(){
       const lv=Math.max(1,Math.min(5,Math.round((v-.75)/.65*4)+1));
       for(let d=0;d<5;d++){ctx.beginPath();ctx.arc(x+70+d*15,sy,5.5,0,7);ctx.fillStyle=d<lv?cc:PAPER;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=INK;ctx.stroke();}
     });
-    if(c.double)text('이단 점프',x+20,y+244,20,INK,'left',false,700);
+    if(c.double)text('이단 점프',x+20,y+244,20,INK,'left',false,700);if(c.id==='blade')text('이도류',x+20,y+244,20,'#e85d9a','left',false,700);
     const tx=x+160;
     text((i?(cpu.on?'CPU  ':'2P  '):'1P  ')+c.name,tx,y+34,38,cc,'left');
     const keys=TOUCH.on?['','','']:[K(i,'sp'),K(i,'sp2'),K(i,'ult')];
