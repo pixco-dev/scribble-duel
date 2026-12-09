@@ -252,7 +252,7 @@ const CHARS=[
 ];
 
 const SK1={dash:'앞으로 튀어나가며 2 대미지',blink:'앞으로 순간이동, 잠깐 무적',quake:'뛰어올라 내려찍어 주변을 띄움',leaf:'1.5초 바람 장막: 탄 반사, 상대를 밀어냄, 천천히 떨어짐 (이단 점프)',bomb:'포물선으로 날아가 터지는 폭탄',hook:'상대를 끌어오거나 벽으로 날아감',wall:'눈앞에 상자 벽 3칸 (6초)',bounce:'아주 높이 점프 (밟기 2 대미지)',sneak:'2.5초 거의 투명, 빨라짐, 투사체가 통과',magnet:'아이템과 상대를 끌어옴',spin:'빙글 돌며 주변 2 대미지',roll:'1초 무적 구르기',bolt:'상대 자리에 늦게 떨어지는 벼락',wave:'주변 상대, 탄, 아이템을 밀어냄'};
-const SK2={dash:['어퍼컷','솟구치며 상대를 높이 띄움 (2)',4],blink:['잔상 폭탄','제자리에 1초 뒤 터지는 잔상 (2)',5],quake:['바위 던지기','무거운 바위를 포물선으로 (2)',4],leaf:['바람 칼날','빠르게 날아가 밀쳐냄 (2)',3],bomb:['지뢰','밟으면 터지는 지뢰 설치 (2)',5],hook:['메치기','앞의 상대를 휘감아 머리 위로 넘겨 메침 (2), 잠깐 기절',4],wall:['상자 던지기','상자를 던져 크게 날림 (2)',3],bounce:['엉덩방아','공중에서 내려찍어 충격파 (2)',4],sneak:['표창 3연발','표창을 연달아 던짐',4.5],magnet:['반발','주변 탄을 모두 지우고 상대를 밀어냄',4.5],spin:['돌진 회전','앞으로 나아가며 회전 베기 (2)',4.5],roll:['튕겨 구르기','앞으로 튀어오르며 구름 (2)',4],bolt:['전기 구슬','맞으면 잠깐 못 움직임 (1)',4.5],wave:['부풀기','3.5초간 커지고 무거워짐, 닿으면 밀침',6]};
+const SK2={dash:['어퍼컷','솟구치며 상대를 높이 띄움 (2)',4],blink:['잔상 폭탄','제자리에 1초 뒤 터지는 잔상 (2)',5],quake:['바위 던지기','무거운 바위를 포물선으로 (2)',4],leaf:['바람 칼날','더 빠르게 날아가 밀쳐냄 (1)',3],bomb:['지뢰','밟으면 터지는 지뢰 설치 (2)',5],hook:['메치기','앞의 상대를 휘감아 머리 위로 넘겨 메침 (2), 잠깐 기절. 판정 좁음',4],wall:['상자 던지기','상자를 던져 크게 날림 (2)',3],bounce:['엉덩방아','공중에서 내려찍어 충격파 (2)',4],sneak:['표창 3연발','표창을 연달아 던짐',4.5],magnet:['반발','주변 탄을 모두 지우고 상대를 밀어냄',4.5],spin:['돌진 회전','앞으로 나아가며 회전 베기 (2)',4.5],roll:['튕겨 구르기','앞으로 튀어오르며 구름 (2)',4],bolt:['전기 구슬','맞으면 잠깐 못 움직임 (1)',4.5],wave:['부풀기','3.5초간 커지고 무거워짐, 닿으면 밀침',6]};
 const ULT={dash:['연속 돌진','상대를 향해 3번 연달아 돌진 (1+1+2)'],blink:['번개 연타','상대 뒤로 3번 순간이동하며 타격'],quake:['대지진','땅에 선 상대에게 지진 3번'],leaf:['회오리','크고 빠른 회오리로 상대를 띄우며 연속 타격'],bomb:['폭탄비','하늘에서 폭탄 8개가 떨어짐'],hook:['끌어 메치기','잡히면 끌려와서 3 대미지'],wall:['상자 감옥','상대를 상자로 가두고 1.1초 뒤 폭파 (3). 빠져나가면 안 맞음'],bounce:['슈퍼 바운스','5초간 착지할 때마다 충격파'],sneak:['암살','상대 뒤로 숨고, 다음 공격 +2'],magnet:['블랙홀','3초간 넓게 끌어당기다 크게 터짐 (2~4)'],spin:['거대 회오리','2.5초간 크게 돌며 연속 타격'],roll:['거대 굴렁쇠','커져서 3.5초간 구름 (3). 스킬 키로 멈춤'],bolt:['뇌우','상대 위로 벼락 6번'],wave:['초거대 충격파','넓은 충격파 3연발']};
 CHARS.forEach(c=>{c.d1=SK1[c.id];[c.sp2,c.d2,c.cd2]=SK2[c.id];[c.ult,c.du]=ULT[c.id];});
 
@@ -263,7 +263,7 @@ CHARS.push(
   {id:'hex',name:'육각이',body:'n_hexagon',hand:'Purple',color:'#9179ff',spd:.92,jump:.97,weight:1.3,cd:4.5,sp:'방어 태세'},
   {id:'cloud',name:'둥실이',body:'n_cloud',hand:'Green',color:'#28c47a',spd:1,jump:1.05,weight:.75,cd:4,sp:'두둥실',double:true},
   {id:'drop',name:'방울이',body:'n_drop',hand:'Purple',color:'#7f68f0',spd:1.08,jump:1,weight:.95,cd:3.5,sp:'물살 미끄럼'},
-  {id:'clock',name:'째깍이',body:'n_clock',hand:'Yellow',color:'#e09a00',spd:1,jump:1,weight:.95,cd:5,sp:'느려져라'},
+  {id:'clock',name:'째깍이',body:'n_clock',hand:'Yellow',color:'#e09a00',spd:1,jump:1,weight:.95,cd:5,sp:'느려져라',ultRate:.82},
   {id:'zoom',name:'슝슝이',body:'n_zoom',hand:'Green',color:'#22b56e',spd:1.36,jump:1.07,weight:.86,cd:4,sp:'질주'},
   {id:'rock',name:'돌멩이',body:'n_rock',hand:'Red',baseSkin:12,color:'#7d838c',spd:.88,jump:.95,weight:1.7,cd:5,sp:'단단해지기'},
   {id:'pen',name:'끄적이',body:'n_pen',hand:'Yellow',baseSkin:7,color:'#e0861c',spd:1,jump:1,weight:.95,cd:4.5,sp:'발판 그리기'},
@@ -1327,17 +1327,19 @@ class Player{
     if(id==='blink'){S({type:'mine',decoy:true,body:this.bodyName,x:this.cx,y:this.cy,fuse:1.1,armT:0,life:9});sfx('magic',.5,.8);}
     if(id==='quake'){S({type:'rock',vx:f*640,vy:-520,g:1500,r:18});sfx('throw',.6,.7);}
     if(id==='hammer'){const tg=nearestFoe(this);const tx=tg&&!tg.dead?tg.cx:this.cx+f*200;const gnd=navAt(tx,(tg?tg.y:this.y));const gy=gnd?gnd[1]*T+T:(tg?tg.y+tg.h:this.y+this.h);zones.push({type:'anvildrop',owner:this,x:tx,gy,t:.75,max:.75,done:false});sfx('warn',.5,.8);}
-    if(id==='leaf'){S({type:'wind',dmg:2,vx:f*780,r:26,life:1.45,leaf:true,kx:600,ky:320});sfx('whirl',.5,1.6);sfx('gust',.6,1.5);}
+    if(id==='leaf'){S({type:'wind',dmg:1,vx:f*920,r:24,life:1.35,leaf:true,kx:560,ky:300});sfx('whirl',.5,1.6);sfx('gust',.6,1.5);}
     if(id==='bomb'){S({type:'mine',prox:true,x:this.cx,y:this.y+this.h-14,fuse:8,armT:0,g:1500,life:9});sfx('place',.5);}
     if(id==='hook'){
+      // 메치기: 판정 좁힘 + 상대 공격 중이면 후순위(잡기 실패)
       this.atk=this.atkDur=.3;this.atkType='punch';this.noMelee=true;
-      let got=false;for(const g of foesOf(this))if(!g.dead&&!got&&!(g.rollT>0)&&!(g.barrierT>0)&&!(g.bshT>0)&&overlap(f>0?this.cx:this.cx-125,this.cy-48,125,96,g.x,g.y,g.w,g.h)){
+      const hx=f>0?this.cx+8:this.cx-100,hy=this.cy-32,hw=92,hh=68;
+      let got=false;for(const g of foesOf(this))if(!g.dead&&!got&&!(g.rollT>0)&&!(g.barrierT>0)&&!(g.bshT>0)&&!(g.atk>0)&&overlap(hx,hy,hw,hh,g.x,g.y,g.w,g.h)){
         got=true;const gy=Math.min(g.y,this.y+this.h-g.h);let ex=this.cx-f*44-g.w/2;if(!boxFree(ex,gy,g.w,g.h))ex=g.x;
         zones.push({type:'hookthrow',owner:this,g,f,t:.28,max:.28,sx:g.x,sy:g.y,ex,ey:gy,trail:0});
         g.stun=Math.max(g.stun,.35);g.vx=0;g.vy=0;g.dashT=0;g.slam=0;g.inv=Math.max(g.inv,.3);
         fx('hit',g.cx,g.cy,this.color);hitstop=.05;sfx('grab',.8);sfx('whirl',.5,1.4);
       }
-      if(!got){fx('puff',this.cx+f*90,this.cy);sfx('swing',.4,.8);}
+      if(!got){fx('puff',this.cx+f*70,this.cy);sfx('swing',.4,.8);}
       else for(const g of foesOf(this))if(g.rollT>0||g.barrierT>0||g.bshT>0)hit(g,2,-f*780,-720,this.cx+f*99,true);
     }
     if(id==='wall'){S({type:'crate',vx:f*660,vy:-420,g:1500,r:20});sfx('throw',.6,.7);}
@@ -1871,7 +1873,7 @@ function cpuDecide(p,L,ai){
       const S1={blade:()=>near(40,250,70)&&safe(5),hammer:()=>near(0,150,70),bubble:()=>near(60,420,70),fire:()=>near(80,620,70),ice:()=>near(80,600,70),twist:()=>near(100,600,70),glue:()=>near(80,300,70)&&foe.ground,gear:()=>p.ground&&d<650&&turrets.filter(q=>q.owner===p).length<2,pen:()=>false,clone:()=>d<320,zoom:()=>d<520,rock:()=>(foe.atk>0&&d<130)||shots.some(q=>isFoe(p,q.owner)&&Math.hypot(q.x-p.cx,q.y-p.cy)<220),clock:()=>d<480,dash:()=>near(70,250,50)&&safe(5),blink:()=>(p.hp<=2&&d<120)||(near(180,300,60)&&safe(5)),quake:()=>fadx<210&&foe.ground,leaf:()=>foe.atk>0&&d<90,bomb:()=>near(180,460,140),hook:()=>near(200,560,50),
         wall:()=>(foe.weapon&&WEAP[foe.weapon].kind==='ranged'&&near(150,600,80)),bounce:()=>above&&fadx<200,sneak:()=>d<320,magnet:()=>(items.length&&!p.weapon)||near(150,380,120),spin:()=>d<90,
         roll:()=>near(90,380,50)&&safe(8),bolt:()=>d>220,wave:()=>d<150,spike:()=>near(140,440,120),star:()=>above&&fadx<130,heart:()=>p.hp<=3,hex:()=>foe.atk>0&&d<100,cloud:()=>above&&fadx<200,drop:()=>near(70,320,50)&&safe(7)};
-      const S2={blade:()=>(foe.atk>0&&d<150)||shots.some(q=>isFoe(p,q.owner)&&Math.hypot(q.x-p.cx,q.y-p.cy)<170),hammer:()=>d<520,bubble:()=>(foe.atk>0&&d<120)||shots.some(q=>isFoe(p,q.owner)&&Math.hypot(q.x-p.cx,q.y-p.cy)<200),fire:()=>near(30,200,60),ice:()=>near(50,360,70),twist:()=>near(60,215,80),glue:()=>near(80,550,80),gear:()=>(turrets.some(q=>q.owner===p)&&d<650)||near(80,500,60),pen:()=>near(80,520,90),clone:()=>(p.hp<=2&&d<130)||(clones.some(q=>q.owner===p)&&d<90),zoom:()=>near(60,240,50)&&safe(5),rock:()=>near(150,620,90)&&p.ground,clock:()=>p.hp<=2&&d<130,dash:()=>near(0,90,90)&&foe.cy<=p.cy+20,blink:()=>d<110,quake:()=>near(150,420,120),leaf:()=>near(100,520,60),bomb:()=>d<200&&p.ground,hook:()=>fadx<145&&fady<64,wall:()=>near(150,420,90),
+      const S2={blade:()=>(foe.atk>0&&d<150)||shots.some(q=>isFoe(p,q.owner)&&Math.hypot(q.x-p.cx,q.y-p.cy)<170),hammer:()=>d<520,bubble:()=>(foe.atk>0&&d<120)||shots.some(q=>isFoe(p,q.owner)&&Math.hypot(q.x-p.cx,q.y-p.cy)<200),fire:()=>near(30,200,60),ice:()=>near(50,360,70),twist:()=>near(60,215,80),glue:()=>near(80,550,80),gear:()=>(turrets.some(q=>q.owner===p)&&d<650)||near(80,500,60),pen:()=>near(80,520,90),clone:()=>(p.hp<=2&&d<130)||(clones.some(q=>q.owner===p)&&d<90),zoom:()=>near(60,240,50)&&safe(5),rock:()=>near(150,620,90)&&p.ground,clock:()=>p.hp<=2&&d<130,dash:()=>near(0,90,90)&&foe.cy<=p.cy+20,blink:()=>d<110,quake:()=>near(150,420,120),leaf:()=>near(100,520,60),bomb:()=>d<200&&p.ground,hook:()=>fadx<110&&fady<48&&!(foe.atk>0),wall:()=>near(150,420,90),
         bounce:()=>!p.ground&&foe.cy>p.cy&&fadx<120,sneak:()=>near(80,520,60),magnet:()=>d<160,spin:()=>near(60,300,60)&&safe(6),roll:()=>near(100,340,90)&&safe(6),bolt:()=>near(80,520,80),wave:()=>d<200,
         spike:()=>d<260&&p.ground,star:()=>d<200,heart:()=>near(80,520,60),hex:()=>foe.weapon&&WEAP[foe.weapon].kind==='ranged'&&near(150,500,80),cloud:()=>d>160,drop:()=>near(60,520,60)};
       const U={blade:()=>near(0,280,110),hammer:()=>d<450,bubble:()=>Math.sign(foe.cx-p.cx)===p.face,fire:()=>d<200,ice:()=>d<900,twist:()=>d<420,glue:()=>d<500&&foe.ground,gear:()=>p.ground&&d<750,pen:()=>d<520,clone:()=>d<420,zoom:()=>d<500,rock:()=>d<340&&foe.ground,clock:()=>d<420,roll:()=>near(100,600,60)&&safe(10),blink:()=>d<400,heart:()=>p.hp<=3,hex:()=>d<160,magnet:()=>d<380,quake:()=>foe.ground,dash:()=>d<300,sneak:()=>d<500,wave:()=>d<260,spin:()=>d<160,bounce:()=>d<300,drop:()=>near(0,500,80)};
