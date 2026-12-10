@@ -241,19 +241,19 @@ const CHARS=[
   {id:'leaf',name:'팔랑이',body:'character_squareGreen',hand:'Green',color:'#28c47a',spd:1.1,jump:1.06,weight:.9,cd:4,sp:'바람 장막',desc:'날아오는 탄을 되돌리고 공격을 막습니다. 이단 점프도 됩니다.',double:true},
   {id:'bomb',name:'펑펑이',body:'character_roundRed',hand:'Red',color:'#e8505b',spd:.96,jump:1,weight:1.12,cd:4,sp:'폭탄 던지기',desc:'포물선으로 날아가 터지는 항아리 폭탄을 던집니다.'},
   {id:'hook',name:'갈골이',body:'character_roundPurple',hand:'Purple',color:'#7f68f0',spd:1,jump:1,weight:1,cd:4.2,sp:'잡아끌기',desc:'손을 쏴서 상대를 끌어오고, 벽에 맞으면 내가 날아갑니다.'},
-  {id:'wall',name:'벽돌이',body:'x_rect_green',hand:'Green',color:'#28c47a',spd:1.12,jump:1.05,weight:.95,cd:4,sp:'상자 벽',desc:'눈앞에 2칸짜리 상자 벽을 세웁니다. 총알도 막아요.'},
+  {id:'wall',name:'벽돌이',body:'x_rect_green',hand:'Green',color:'#28c47a',spd:1.12,jump:1.05,weight:.95,cd:3.5,sp:'상자 벽',desc:'눈앞에 2칸짜리 상자 벽을 세웁니다. 총알도 막아요.'},
   {id:'bounce',name:'통통이',body:'x_round_green',hand:'Green',color:'#22b56e',spd:.92,jump:1,weight:1.3,cd:3.5,sp:'대점프',desc:'아주 높이 뛰어오릅니다. 밟기 공격이 2 대미지예요.'},
   {id:'sneak',name:'살금이',body:'x_rect_purple',hand:'Purple',color:'#9179ff',spd:1.12,jump:1.04,weight:.8,cd:6,sp:'투명해지기',desc:'2.5초 동안 거의 안 보이고 빨라집니다. 공격하면 풀려요.'},
   {id:'magnet',name:'끌림이',body:'x_round_purple',hand:'Purple',color:'#7f68f0',spd:.92,jump:.97,weight:1.3,cd:6,sp:'자석',desc:'맵의 아이템을 전부 끌어오고 상대도 당겨옵니다.'},
   {id:'spin',name:'팽이',body:'x_rect_red',hand:'Red',color:'#fc5c65',spd:1.08,jump:1.04,weight:.82,cd:4,sp:'회오리 베기',desc:'빙글 돌며 주변을 2 대미지로 날리고 탄을 튕겨냅니다.'},
-  {id:'roll',name:'굴렁이',body:'x_round_red',hand:'Red',color:'#e8505b',spd:.94,jump:1.04,weight:1.3,cd:4.5,sp:'구르기',desc:'1초 동안 무적으로 굴러가며 부딪힌 상대를 날립니다.'},
-  {id:'bolt',name:'찌릿이',body:'x_rect_yellow',hand:'Yellow',color:'#f2a600',spd:1.06,jump:1.04,weight:.82,cd:5,sp:'벼락',desc:'상대가 서 있던 자리에 잠시 뒤 벼락이 떨어집니다.'},
+  {id:'roll',name:'굴렁이',body:'x_round_red',hand:'Red',color:'#e8505b',spd:.94,jump:1.04,weight:1.3,cd:4.5,sp:'구르기',desc:'1초 동안 무적으로 굴러가며 부딪힌 상대를 날립니다. (1)'},
+  {id:'bolt',name:'찌릿이',body:'x_rect_yellow',hand:'Yellow',color:'#f2a600',spd:1.06,jump:1.04,weight:.82,cd:4.5,sp:'벼락',desc:'상대가 서 있던 자리에 잠시 뒤 벼락이 떨어집니다.'},
   {id:'wave',name:'빵빵이',body:'x_round_yellow',hand:'Yellow',color:'#e09a00',spd:.9,jump:.96,weight:1.4,cd:5,sp:'충격파',desc:'몸을 부풀려 주변의 상대와 탄, 아이템을 밀어냅니다.'}
 ];
 
-const SK1={dash:'앞으로 튀어나가며 2 대미지',blink:'앞으로 순간이동, 잠깐 무적',quake:'뛰어올라 내려찍어 주변을 띄움',leaf:'1.5초 바람 장막: 탄 반사, 상대를 밀어냄, 천천히 떨어짐 (이단 점프)',bomb:'포물선으로 날아가 터지는 폭탄',hook:'상대를 끌어오거나 벽으로 날아감',wall:'눈앞에 상자 벽 3칸 (6초)',bounce:'아주 높이 점프 (밟기 2 대미지)',sneak:'2.5초 거의 투명, 빨라짐, 투사체가 통과',magnet:'아이템과 상대를 끌어옴',spin:'빙글 돌며 주변 2 대미지',roll:'1초 무적 구르기',bolt:'상대 자리에 늦게 떨어지는 벼락',wave:'주변 상대, 탄, 아이템을 밀어냄'};
-const SK2={dash:['어퍼컷','솟구치며 상대를 높이 띄움 (2)',4],blink:['잔상 폭탄','제자리에 1초 뒤 터지는 잔상 (2)',5],quake:['바위 던지기','무거운 바위를 포물선으로 (2)',4],leaf:['바람 칼날','더 빠르게 날아가 밀쳐냄 (1)',3],bomb:['지뢰','밟으면 터지는 지뢰 설치 (2)',5],hook:['메치기','앞의 상대를 휘감아 머리 위로 넘겨 메침 (2), 잠깐 기절. 판정 좁음',4],wall:['상자 던지기','상자를 던져 크게 날림 (2)',3],bounce:['엉덩방아','공중에서 내려찍어 충격파 (2)',4],sneak:['표창 3연발','표창을 연달아 던짐',4.5],magnet:['반발','주변 탄을 모두 지우고 상대를 밀어냄',4.5],spin:['돌진 회전','앞으로 나아가며 회전 베기 (2)',4.5],roll:['튕겨 구르기','앞으로 튀어오르며 구름 (2)',4],bolt:['전기 구슬','맞으면 잠깐 못 움직임 (1)',4.5],wave:['부풀기','3.5초간 커지고 무거워짐, 닿으면 밀침',6]};
-const ULT={dash:['연속 돌진','상대를 향해 3번 연달아 돌진 (1+1+2)'],blink:['번개 연타','상대 뒤로 3번 순간이동하며 타격'],quake:['대지진','땅에 선 상대에게 지진 3번'],leaf:['회오리','크고 빠른 회오리로 상대를 띄우며 연속 타격'],bomb:['폭탄비','하늘에서 폭탄 8개가 떨어짐'],hook:['끌어 메치기','잡히면 끌려와서 3 대미지'],wall:['상자 감옥','상대를 상자로 가두고 1.1초 뒤 폭파 (3). 빠져나가면 안 맞음'],bounce:['슈퍼 바운스','5초간 착지할 때마다 충격파'],sneak:['암살','상대 뒤로 숨고, 다음 공격 +2'],magnet:['블랙홀','3초간 넓게 끌어당기다 크게 터짐 (2~4)'],spin:['거대 회오리','2.5초간 크게 돌며 연속 타격'],roll:['거대 굴렁쇠','커져서 3.5초간 구름 (3). 스킬 키로 멈춤'],bolt:['뇌우','상대 위로 벼락 6번'],wave:['초거대 충격파','넓은 충격파 3연발']};
+const SK1={dash:'앞으로 튀어나가며 2 대미지',blink:'앞으로 순간이동, 잠깐 무적',quake:'뛰어올라 내려찍어 주변을 띄움',leaf:'1.5초 바람 장막: 탄 반사, 상대를 밀어냄, 천천히 떨어짐 (이단 점프)',bomb:'포물선으로 날아가 터지는 폭탄',hook:'상대를 끌어오거나 벽으로 날아감',wall:'눈앞에 상자 벽 (7.5초)',bounce:'아주 높이 점프 (밟기 2 대미지)',sneak:'2.5초 거의 투명, 빨라짐, 투사체가 통과',magnet:'아이템과 상대를 끌어옴',spin:'빙글 돌며 주변 2 대미지',roll:'1초 무적 구르기 (1)',bolt:'상대 자리에 조금 더 빨리 떨어지는 벼락',wave:'주변 상대, 탄, 아이템을 밀어냄'};
+const SK2={dash:['어퍼컷','솟구치며 상대를 높이 띄움 (2)',4],blink:['잔상 폭탄','제자리에 1초 뒤 터지는 잔상 (2)',5],quake:['바위 던지기','무거운 바위를 포물선으로 (2)',4],leaf:['바람 칼날','더 빠르게 날아가 밀쳐냄 (1)',3],bomb:['지뢰','밟으면 터지는 지뢰 설치 (2)',5],hook:['메치기','앞의 상대를 휘감아 머리 위로 넘겨 메침 (2), 잠깐 기절. 판정 좁음',4],wall:['상자 던지기','상자를 던져 크게 날림 (2)',2.5],bounce:['엉덩방아','공중에서 내려찍어 충격파 (2)',4],sneak:['표창 3연발','표창을 연달아 던짐',4.5],magnet:['반발','주변 탄을 모두 지우고 상대를 밀어냄',4.5],spin:['돌진 회전','앞으로 나아가며 회전 베기 (2)',4.5],roll:['튕겨 구르기','앞으로 튀어오르며 구름 (1). 무적 없음',4],bolt:['전기 구슬','맞으면 잠깐 못 움직임 (1)',4],wave:['부풀기','3.5초간 커지고 무거워짐, 닿으면 밀침',6]};
+const ULT={dash:['연속 돌진','상대를 향해 3번 연달아 돌진 (1+1+2)'],blink:['번개 연타','상대 뒤로 3번 순간이동하며 타격'],quake:['대지진','땅에 선 상대에게 지진 3번'],leaf:['회오리','크고 빠른 회오리로 상대를 띄우며 연속 타격'],bomb:['폭탄비','하늘에서 폭탄 8개가 떨어짐'],hook:['끌어 메치기','잡히면 끌려와서 3 대미지'],wall:['상자 감옥','상대를 상자로 가두고 1.1초 뒤 폭파 (3). 빠져나가면 안 맞음'],bounce:['슈퍼 바운스','5초간 착지할 때마다 충격파'],sneak:['암살','상대 뒤로 숨고, 다음 공격 +2'],magnet:['블랙홀','3초간 넓게 끌어당기다 크게 터짐 (2~4)'],spin:['거대 회오리','2.5초간 크게 돌며 연속 타격'],roll:['거대 굴렁쇠','커져서 3.5초간 구름 (2). 스킬 키로 멈춤'],bolt:['뇌우','상대 위로 벼락 7번'],wave:['초거대 충격파','넓은 충격파 3연발']};
 CHARS.forEach(c=>{c.d1=SK1[c.id];[c.sp2,c.d2,c.cd2]=SK2[c.id];[c.ult,c.du]=ULT[c.id];});
 
 CHARS.push(
@@ -835,7 +835,7 @@ const MODES=[
   {id:'coin',name:'코인 모으기',desc:'90초 동안 동전을 더 많이 모으면 승리.'},
   {id:'soccer',name:'낙서 축구',desc:'공을 상대 골대에 넣어요. 먼저 5골이면 승리.'},
   {id:'coop',name:'협동 생존',desc:'둘이 한 편이 되어 몰려오는 적을 막아요.'},
-  {id:'train',name:'훈련장',desc:'스킬·궁극기가 항상 준비됨. 쓰러져도 다시 일어나요. 결투장 고정.'}
+  {id:'train',name:'훈련장',desc:'스킬·궁 상시 준비. 쓰러져도 다시 일어나요.'}
 ];
 function isBattle(){return mode==='battle';}
 function isTrain(){return mode==='train';}
@@ -1056,7 +1056,7 @@ class Player{
     Object.assign(this,{w:40,h:56,x:col*T+T/2-20,y:9*T-56,vx:0,vy:0,face,hp:MAXHP,weapon:null,uses:0,shield:false,helmet:false,
       cd:0,atk:0,atkDur:0,atkType:null,fired:false,hitDone:false,breakAfter:false,inv:0,stun:0,ground:false,coyote:0,jbuf:0,
       drop:0,dead:false,fell:false,sq:1,walkT:0,recoil:0,jumping:false,rot:0,spin:0,spCd:1.5,dashT:0,dashHit:new Set(),slam:0,
-      pct:0,iaiT:0,slashT:0,parryT:0,bladeFx:0,dualT:0,bigIai:false,holdT:0,barrierT:0,windT:0,balloonT:0,tpT:0,stinkT:0,confuseT:0,flatT:0,tickleT:0,leekN:0,speedT:0,jumpT:0,airJumps:1,hookOut:false,look:face*11,invisT:0,rollT:0,rollHit:new Set(),spinT:0,spinHit:new Set(),sp2Cd:2,ult:this.ult||0,rageT:0,empowerT:0,bounceUltT:0,orbitT:0,spinBig:false,spinTick:0,spinDash:false,bigT:0,rollBig:false,uppT:0,uppHit:new Set(),hitDone:new Set(),noMelee:false,floatT:0,slide:false,onPlat:null,ai:null,slowT:0,freezeT:0,hist:[],bubbleT:0,inkG:0,inkLast:0,sprintT:0,sonic:false,rootT:0,glued:false,sprintHit:new Map(),armorT:0,megaSlam:false,pierce:false,dashDmg:2,charging:false,chargeT:0,chargeFull:false,hammerOut:false,anvilSlam:0,anvAir:0});
+      pct:0,iaiT:0,slashT:0,parryT:0,bladeFx:0,dualT:0,bigIai:false,holdT:0,barrierT:0,windT:0,balloonT:0,tpT:0,stinkT:0,confuseT:0,flatT:0,tickleT:0,leekN:0,speedT:0,jumpT:0,airJumps:1,hookOut:false,look:face*11,invisT:0,rollT:0,rollHit:new Set(),rollBounce:false,spinT:0,spinHit:new Set(),sp2Cd:2,ult:this.ult||0,rageT:0,empowerT:0,bounceUltT:0,orbitT:0,spinBig:false,spinTick:0,spinDash:false,bigT:0,rollBig:false,uppT:0,uppHit:new Set(),hitDone:new Set(),noMelee:false,floatT:0,slide:false,onPlat:null,ai:null,slowT:0,freezeT:0,hist:[],bubbleT:0,inkG:0,inkLast:0,sprintT:0,sonic:false,rootT:0,glued:false,sprintHit:new Map(),armorT:0,megaSlam:false,pierce:false,dashDmg:2,charging:false,chargeT:0,chargeFull:false,hammerOut:false,anvilSlam:0,anvAir:0});
   }
   get cx(){return this.x+this.w/2}get cy(){return this.y+this.h/2}
   moveX(dx){
@@ -1129,14 +1129,15 @@ class Player{
     }
     if(this.rollT>0){
       if(this.rollBig&&this.rollT<3.38&&(inp.spP||inp.sp2P||inp.ultP)){this.rollT=.0001;fx('puff',this.cx,this.cy);}
-      this.rollT-=dt;if(!this.slide)this.rot+=this.face*dt*15;else if(Math.random()<.6)parts.push({k:'bub',x:this.cx-this.face*18,y:this.y+this.h-6,vx:-this.face*(120+Math.random()*120),vy:-140-Math.random()*120,g:900,r:4,life:.35,max:.35});this.inv=Math.max(this.inv,.05);this.vx=this.face*820;
+      this.rollT-=dt;if(!this.slide)this.rot+=this.face*dt*15;else if(Math.random()<.6)parts.push({k:'bub',x:this.cx-this.face*18,y:this.y+this.h-6,vx:-this.face*(120+Math.random()*120),vy:-140-Math.random()*120,g:900,r:4,life:.35,max:.35});
+      if(!this.rollBounce)this.inv=Math.max(this.inv,.05);this.vx=this.face*820;
       if(this.ground&&inp.upP){this.vy=-JUMP*.85;this.ground=false;sfx('jump',.3);}
-      for(const f of foesOf(this))if(!this.rollHit.has(f)&&overlap(this.x-(this.rollBig?26:6),this.y-(this.rollBig?20:0),this.w+(this.rollBig?52:12),this.h+(this.rollBig?20:0),f.x,f.y,f.w,f.h)){this.rollHit.add(f);hit(f,this.rollBig?3:2,this.face*720,-470,this.cx);}
+      for(const f of foesOf(this))if(!this.rollHit.has(f)&&overlap(this.x-(this.rollBig?26:6),this.y-(this.rollBig?20:0),this.w+(this.rollBig?52:12),this.h+(this.rollBig?20:0),f.x,f.y,f.w,f.h)){this.rollHit.add(f);hit(f,this.rollBig?2:1,this.face*720,-470,this.cx);}
       this.vy=Math.min(this.vy+G*dt,1400);
       if(ballOver(this.x-8,this.y,this.w+16,this.h))kickBall(this.face*1050,-520);
       if(this.moveX(this.vx*dt)){this.face=-this.face;sfx('thud',.4);if(this.rollBig)this.rollHit=new Set();}
       this.moveY(this.vy*dt);
-      if(this.rollT<=0){this.rot=0;this.vx*=.4;this.rollBig=false;this.slide=false;}
+      if(this.rollT<=0){this.rot=0;this.vx*=.4;this.rollBig=false;this.rollBounce=false;this.slide=false;}
       return;
     }
     let dir=(inp.right?1:0)-(inp.left?1:0);if(this.stun>0||this.rootT>0||this.parryT>0||this.holdT>0)dir=0;
@@ -1198,7 +1199,7 @@ class Player{
     if(this.uppT>0&&ballOver(this.cx-34,this.y-40,68,76))kickBall(this.face*220,-1300);
     if(this.uppT>0)for(const f of foesOf(this))if(!this.uppHit.has(f)&&overlap(this.cx-34+this.face*10,this.y-40,68,76,f.x,f.y,f.w,f.h)){this.uppHit.add(f);hit(f,2,this.face*220,-1080,this.cx,true);}
     if(this.spinT>0){
-      const SR=this.spinBig?122:84;
+      const SR=this.spinBig?108:72;
       if(ball&&goalT<=0&&Math.hypot(ball.x-this.cx,ball.y-this.cy)<SR)kickBall(Math.sign(ball.x-this.cx||1)*900,-620);
       if(this.spinDash)this.vx=this.face*760;
       if(this.spinBig){this.spinTick-=dt;if(this.spinTick<=0){this.spinTick=.45;this.spinHit=new Set();}}
@@ -1261,7 +1262,7 @@ class Player{
     }
     if(id!=='sneak')this.invisT=0;
     if(id==='wall'){
-      if(!placeWall(this,6)){this.spCd=.2;sfx('nope',.4);return;}
+      if(!placeWall(this,7.5)){this.spCd=.2;sfx('nope',.4);return;}
       sfx('build',.7,.8);
     }
     if(id==='bounce'){
@@ -1278,10 +1279,10 @@ class Player{
       sfx('magic',.7,1.2);
     }
     if(id==='spin'){this.spinT=.5;this.spinHit=new Set();this.spinDash=false;this.spinBig=false;if(this.vy>-260)this.vy=-260;this.ground=false;this.jumping=false;sfx('whirl',.6,.7);}
-    if(id==='roll'){this.rollT=1;this.rollHit=new Set();this.rollBig=false;this.slam=0;sfx('roll',.7);}
+    if(id==='roll'){this.rollT=1;this.rollHit=new Set();this.rollBig=false;this.rollBounce=false;this.slam=0;sfx('roll',.7);}
     if(id==='bolt'){
       if(foe.dead){this.spCd=.2;return;}
-      bolts.push({x:foe.cx,t:.7,flash:0,owner:this,seed:Math.random()*1e6|0});sfx('warn',.5,1.5);
+      bolts.push({x:foe.cx,t:.55,flash:0,owner:this,seed:Math.random()*1e6|0});sfx('warn',.5,1.5);
     }
     if(id==='wave')shockwave(this,165,1,840);
     if(id==='spike'){for(const a of[-.35,-.15,.05])shots.push({type:'star',x:this.cx+this.face*28,y:this.cy-8,vx:this.face*950*Math.cos(a),vy:950*Math.sin(a),g:200,r:10,owner:this,life:1.3,spin:0});sfx('throw',.5,1.4);}
@@ -1342,13 +1343,13 @@ class Player{
       if(!got){fx('puff',this.cx+f*70,this.cy);sfx('swing',.4,.8);}
       else for(const g of foesOf(this))if(g.rollT>0||g.barrierT>0||g.bshT>0)hit(g,2,-f*780,-720,this.cx+f*99,true);
     }
-    if(id==='wall'){S({type:'crate',vx:f*660,vy:-420,g:1500,r:20});sfx('throw',.6,.7);}
+    if(id==='wall'){S({type:'crate',vx:f*740,vy:-460,g:1500,r:20});sfx('throw',.6,.7);}
     if(id==='bounce'){if(this.ground){this.vy=-700;this.ground=false;}this.slam=1;this.jumping=false;sfx('jump',.5,.7);}
     if(id==='sneak'){for(let k=0;k<3;k++)later(k*.1,()=>{if(this.dead)return;shots.push({type:'star',x:this.cx+this.face*30,y:this.cy-8,vx:this.face*1050,vy:(k-1)*60,g:0,r:10,owner:this,life:1.2,spin:0});sfx('throw',.4,1.5);});}
     if(id==='magnet'){let n=0;for(const q of shots)if(isFoe(this,q.owner)&&q.type!=='mine'&&Math.hypot(q.x-this.cx,q.y-this.cy)<320){q.life=0;q.boom=true;n++;fx('puff',q.x,q.y);}if(n)popText('탄 '+n+'개 제거',this.cx,this.y-40,this.color,26);shockwave(this,210,0,1050);}
     if(id==='spin'){this.spinT=.55;this.spinHit=new Set();this.spinDash=true;this.spinBig=false;sfx('whirl',.6,.8);}
-    if(id==='roll'){this.rollT=.65;this.rollHit=new Set();this.rollBig=false;this.vy=-850;this.ground=false;sfx('roll',.6,1.2);}
-    if(id==='bolt'){S({type:'orb',vx:f*520,r:16,life:2.2});sfx('zap',.5,1.8);}
+    if(id==='roll'){this.rollT=.65;this.rollHit=new Set();this.rollBig=false;this.rollBounce=true;this.vy=-850;this.ground=false;sfx('roll',.6,1.2);}
+    if(id==='bolt'){S({type:'orb',vx:f*600,r:16,life:2.2});sfx('zap',.5,1.8);}
     if(id==='wave'){this.bigT=3.5;this.sq=1.3;sfx('balloon',.6,.7);}
     if(id==='spike'){S({type:'mine',prox:true,spike:true,x:this.cx,y:this.y+this.h-14,fuse:9,armT:0,g:1500,life:10});sfx('place',.5,1.3);}
     if(id==='star'){for(const g2 of foesOf(this))if(Math.hypot(g2.cx-this.cx,g2.cy-this.cy)<230){g2.stun=Math.max(g2.stun,1);g2.vx=0;popText('눈부셔!',g2.cx,g2.y-30,INK,26);}parts.push({k:'img',n:'effect_blastLarge',x:this.cx,y:this.cy,s0:.8,s1:5,life:.3,max:.3,rot:0});sfx('magic',.7,1.8);flashT=.15;}
@@ -1426,8 +1427,8 @@ class Player{
     }
     if(id==='magnet'){const hx=Math.max(90,Math.min(W-90,this.cx+f*250));zones.push({type:'hole',x:hx,y:Math.max(110,this.cy-70),t:3,owner:this,tick:.5});sfx('hole',.8,.5);}
     if(id==='spin'){this.spinT=2.5;this.spinBig=true;this.spinDash=false;this.spinHit=new Set();this.spinTick=0;}
-    if(id==='roll'){this.rollT=3.5;this.rollBig=true;this.rollHit=new Set();}
-    if(id==='bolt'){for(let k=0;k<6;k++)later(.2+k*.38,()=>{if(!foe.dead)bolts.push({x:foe.cx,t:.5,flash:0,owner:this,dmg:1,seed:Math.random()*1e6|0});});}
+    if(id==='roll'){this.rollT=3.5;this.rollBig=true;this.rollBounce=false;this.rollHit=new Set();}
+    if(id==='bolt'){for(let k=0;k<7;k++)later(.15+k*.34,()=>{if(!foe.dead)bolts.push({x:foe.cx,t:.45,flash:0,owner:this,dmg:1,seed:Math.random()*1e6|0});});}
     if(id==='wave'){for(let k=0;k<3;k++)later(.15+k*.4,()=>{if(!this.dead)shockwave(this,280,k===0?2:1,1050);});}
     if(id==='spike'){for(let k=0;k<10;k++)later(.1+k*.12,()=>{if(foe.dead)return;const sx=foe.cx+(Math.random()-.5)*500;shots.push({type:'star',x:sx-160,y:-20,vx:420,vy:900,g:0,r:11,owner:this,life:1.6,spin:0,dmg:1});});}
     if(id==='star'){for(let k=0;k<6;k++)later(.15+k*.25,()=>{if(foe.dead)return;const x=Math.max(40,Math.min(W-40,foe.cx+(Math.random()-.5)*300));shots.push({type:'pot',meteor:true,dmg:1,x,y:-30,vx:0,vy:350,g:1500,r:16,owner:this,life:3,spin:0});});}
@@ -1657,7 +1658,8 @@ function cpuInput(p,dt){
   if(ai.stuck>.35&&p.ground){w.up=true;ai.stuck=0;}
   for(const k of['left','right','up','down','atk','sp','sp2','ult']){o[k]=!!w[k];o[k+'P']=o[k]&&!ai.prev[k];}
   for(const k of['atk','sp','sp2','ult','down'])if(o[k+'P'])w[k]=false;
-  if(w.up&&p.vy>-150&&!p.ground&&!w.aj)w.up=false;if(w.aj&&!p.ground&&ai.prev.up){o.up=false;o.upP=false;}w.aj=false;
+  // 올라갈 땐 정점 근처까지 점프 유지 (너무 일찍 떼면 높이 부족)
+  if(w.up&&p.vy>60&&!p.ground&&!w.aj)w.up=false;if(w.aj&&!p.ground&&ai.prev.up){o.up=false;o.upP=false;}w.aj=false;
   if(p.charging){if(ai.cg==null)ai.cg=.35+Math.random()*.9;o.sp=p.chargeT<ai.cg;o.spP=false;}else ai.cg=null;
   if(L.smart&&!p.enemy)cpuGuard(p,o,ai);
   ai.prev=o;return o;
@@ -1719,12 +1721,14 @@ function navStep(p,tx,ty,w){
     if(Math.abs(ddx)<26&&p.ground&&(Math.abs(p.vx)<200||Math.sign(p.vx)===away)){w.up=true;move=0;}else move=Math.abs(ddx)>8?Math.sign(ddx):0;
   }
   else if(st.type==='jump'){
-    const dist=Math.abs(dx),edge=move&&!groundBelow(p.cx+move*26,p.y+p.h+2);
+    const dist=Math.abs(dx),edge=move&&!groundBelow(p.cx+move*26,p.y+p.h+2),up=st.r<from[1],rise=from[1]-st.r;
     if(p.ground){
-      if(st.r<from[1]){if(dist<(st.r===from[1]-3?40:120)||edge)w.up=true;if(st.r===from[1]-3&&dist>40)move=Math.sign(dx);}
-      else if(edge||dist<40)w.up=true;
+      // 위로 갈 때: 멀리서도 점프를 시작해 발판에 닿게
+      if(up){const lim=rise>=3?72:rise===2?150:180;if(dist<lim||edge||dist<18)w.up=true;if(dist>28)move=Math.sign(dx)||move;}
+      else if(edge||dist<48)w.up=true;
     }
   }
+  else if(st.type==='bounce'&&p.ground){w.up=true;if(Math.abs(dx)>10)move=Math.sign(dx);}
   return move;
 }
 /* ---- 똑똑한 CPU: 낙사·가시·톱날 피하기, 가장자리 싸움, 빈틈 노리기 ---- */
@@ -1777,8 +1781,11 @@ function cpuSmart(p,w,foe,move,fight,fsign,fadx,fady,reach,ranged){
     if(fight&&!ranged&&!foe.dead&&(foe.stun>0||foe.hurtT>0||foe.cd>.15)&&fadx<reach+90&&fady<60){move=fadx>reach-6?fsign:0;if(p.cd<=0)w.atk=true;}
     /* 상대 공격 피하기: 근접 공격 판정 안이면 뒤로 빠지되 뒤가 위험하면 점프 */
     if(fight&&foe.atk>0&&fadx<(foe.weapon&&WEAP[foe.weapon]?(WEAP[foe.weapon].reach||70):60)+30&&fady<60&&R()<.75){if(cpuDanger(p,-fsign))w.up=true;else move=-fsign;w.atk=false;}
-    /* 머리 위 상대: 대공 */
-    if(fight&&!foe.dead&&foe.cy<p.cy-60&&fadx<60&&foe.vy>0&&p.cd<=0&&R()<.6){move=0;w.atk=true;}
+    /* 머리 위 상대: 따라 올라가며 대공 */
+    if(fight&&!foe.dead&&foe.cy<p.cy-48){
+      if(fadx<90){w.up=true;move=fadx>18?fsign:0;if(foe.vy>0&&fadx<60&&p.cd<=0&&R()<.6)w.atk=true;}
+      else if(fady>80&&fadx<220){w.up=true;move=fsign;}
+    }
     /* 이동 안전장치 */
     if(move&&!w.up&&cpuDanger(p,move)){if(cpuCanJump(p,move)&&(w._nav==='jump'||fight||R()<.5))w.up=true;else if(w._nav!=='jump'&&w._nav!=='fall'&&w._nav!=='drop')move=0;}
   }else{
@@ -1823,13 +1830,21 @@ function cpuDecide(p,L,ai){
   /* 이동: 길찾기 */
   if(p.ground){move=navStep(p,tx,ty,w);if(w._navX!==undefined){ai.navX=w._navX;ai.navT=time;ai.navTopY=w._navTopY;ai.navStartX=w._navStartX;}else ai.navX=undefined;}
   else{
-    if(p.jumping&&p.vy<-150)w.up=true;
+    // 높게 뛰기: 정점 직전까지 점프 유지
+    if((p.jumping||ai.navTopY!==undefined)&&p.vy<40)w.up=true;
     if(!p.enemy&&p.ch.id==='rock'&&p.spCd<=0&&ai.navX!==undefined&&time-ai.navT<1.2&&Math.abs(p.vy)<160)w.sp=true;
     if(ai.navX!==undefined&&time-ai.navT<1.4){const goX=(ai.navTopY!==undefined&&p.y+p.h>ai.navTopY-2)?ai.navStartX:ai.navX,dx=goX-p.cx;move=Math.abs(dx)>6?Math.sign(dx):0;}
+    else if(ty<p.cy-40){const dx=tx-p.cx;if(Math.abs(dx)>14)move=Math.sign(dx);if((p.ch.double||p.sonic)&&p.airJumps>0&&p.vy>20){w.up=true;w.aj=true;}}
   }
   if(move===null){const dx=tx-p.cx;move=Math.abs(dx)>12?Math.sign(dx):0;
     if(p.ground&&move){const pit=!groundBelow(p.cx+move*50,p.y+p.h+2);if(pit){let land=false;for(let k=2;k<=5;k++)if(groundBelow(p.cx+move*k*48,p.y+p.h-T)){land=true;break;}if(land)w.up=true;else move=0;}
-      if(solidAt(p.cx+move*40,p.y+8)||solidAt(p.cx+move*40,p.y+p.h-8))w.up=true;}}
+      if(solidAt(p.cx+move*40,p.y+8)||solidAt(p.cx+move*40,p.y+p.h-8))w.up=true;}
+    // 길찾기 실패해도 목표가 위면 점프해서 올라가기
+    if(p.ground&&ty<p.y-28){w.up=true;if(Math.abs(tx-p.cx)>20)move=Math.sign(tx-p.cx);}}
+  else if(p.ground&&ty<p.y-48&&!w.up){
+    // 상대/목표가 한 단 이상 위면 적극적으로 점프
+    if(w._nav==='jump'||Math.abs(tx-p.cx)<170||solidAt(p.cx+(move||0)*36,p.y-8))w.up=true;
+  }
   /* 싸움 */
   if(fight){
     if(ranged){
@@ -2520,6 +2535,15 @@ function sketchRect(x,y,w,h,fill,lw=3,seed=1){
   ctx.beginPath();ctx.moveTo(x+j(),y+j());ctx.lineTo(x+w+j(),y+j());ctx.lineTo(x+w+j(),y+h+j());ctx.lineTo(x+j(),y+h+j());ctx.closePath();
   if(fill){ctx.fillStyle=fill;ctx.fill();}ctx.lineWidth=lw;ctx.lineJoin='round';ctx.strokeStyle=INK;ctx.stroke();
 }
+function drawSelectFrame(x,y,w,h){
+  // 원래 ui_select 코너를 고정 크기로 그려서 얇게 유지 (늘리면 글자 가림)
+  const im=IMG.ui_select;if(!im||!(im.naturalWidth||im.width)){img('ui_select',x-6,y-6,w+12,h+12);return;}
+  const sw=im.naturalWidth||im.width,sh=im.naturalHeight||im.height,c=Math.floor(Math.min(sw,sh)*.34),cs=Math.round(Math.min(34,Math.min(w,h)*.2)),ox=5,oy=5;
+  ctx.drawImage(im,0,0,c,c,x-ox,y-oy,cs,cs);
+  ctx.drawImage(im,sw-c,0,c,c,x+w-cs+ox,y-oy,cs,cs);
+  ctx.drawImage(im,0,sh-c,c,c,x-ox,y+h-cs+oy,cs,cs);
+  ctx.drawImage(im,sw-c,sh-c,c,c,x+w-cs+ox,y+h-cs+oy,cs,cs);
+}
 function drawCharIcon(ch,x,y,s,bob=0,skin=0){
   skin=skin||ch.baseSkin||0;const bn=skinImg(ch.body,skin);let hn=skinImg('character_hand'+ch.hand,skin);if(ch.handTint){try{hn=tintImg(hn,ch.handTint);}catch(e){}}
   const hw=((bodyInfo(bn)||{half:21}).half+5)*s;
@@ -2874,7 +2898,8 @@ function drawModeSelect(){
   const N=MODES.length,cw=N>5?168:192,gap=N>5?10:12,x0=(W-(cw*N+gap*(N-1)))/2,y=140,h=340;
   MODES.forEach((m,k)=>{
     const x=x0+k*(cw+gap),sel=k===modeSel,cx=x+cw/2,b=sel&&!REDUCED?Math.sin(time*5)*-5:0;
-    sketchRect(x,y,cw,h,sel?'#ffffff':'#f7f7f4',sel?4:2.5,70+k);if(sel)img('ui_select',x-10,y-10,cw+20,h+20);
+    sketchRect(x,y,cw,h,sel?'#ffffff':'#f7f7f4',sel?4:2.5,70+k);
+    if(sel)drawSelectFrame(x,y,cw,h);
     if(m.id==='battle'){ctx.save();ctx.translate(cx-22,y+84+b);ctx.rotate(-.5);img('item_sword',-36,-36,72,72);ctx.restore();ctx.save();ctx.translate(cx+22,y+84+b);ctx.scale(-1,1);ctx.rotate(-.5);img('item_sword',-36,-36,72,72);ctx.restore();}
     if(m.id==='crown')drawCrown(cx,y+88+b,2.1);
     if(m.id==='coin'){img('tile_coin',cx-96,y+16+b,124,124);img('tile_coin',cx-34,y+6+b,132,132);}
@@ -2882,8 +2907,8 @@ function drawModeSelect(){
     if(m.id==='chaos'){drawCW('leek',cx-40,y+90+b,.9,-.5);drawCW('fish',cx+40,y+90-b,.9,.5);drawCW('toyhammer',cx,y+82+b,.95,0);}
     if(m.id==='coop'){drawCharIcon(CHARS[0],cx-34,y+88+b,.8);drawCharIcon(CHARS[1],cx+34,y+88-b,.8);}
     if(m.id==='train'){const blade=CHARS.find(c=>c.id==='blade')||CHARS[0];drawCharIcon(blade,cx,y+92+b,1.15);}
-    text(m.name,cx,y+170,36,INK);
-    wrapText(m.desc,x+18,y+214,cw-36,21,'#444440',28);
+    text(m.name,cx,y+168,34,INK,'center',true,700);
+    wrapText(m.desc,x+16,y+210,cw-32,cw>180?21:19,'#444440',cw>180?28:26);
   });
   const sel=cpuOpt>0;sketchRect(W/2-250,512,500,56,sel?INK:'#f7f7f4',3,90);
   text(CPU_OPTS[cpuOpt],W/2,541,32,sel?PAPER:INK,'center',false);
