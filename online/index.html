@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>낙서 결투 온라인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{height:100%;margin:0;background:#d8d8d2;color:#2b2b2b;font-family:"Gaegu","Comic Sans MS",cursive}
+body{display:flex;align-items:center;justify-content:center}
+main{width:min(560px,92vw);background:#efefec;border:4px solid #2b2b2b;border-radius:18px;padding:28px 32px 32px;box-shadow:6px 6px 0 #2b2b2b}
+h1{margin:0 0 8px;font-size:48px;font-weight:700}
+p{margin:0;font-size:24px;line-height:1.45}
+</style>
+</head>
+<body>
+<main>
+  <h1>온라인 대전</h1>
+  <p id="msg">게임을 불러오는 중</p>
+</main>
+<script>
+(async function(){
+  var msg=document.getElementById('msg');
+  function fail(s){ msg.textContent=s; }
+  var touch=matchMedia('(pointer:coarse)').matches || Math.min(screen.width,screen.height)<700;
+  var game, net;
+  try{
+    var pair=await Promise.all([fetch('../index.html'), fetch('net.js?v=2')]);
+    if(!pair[0].ok || !pair[1].ok) throw new Error('load');
+    game=await pair[0].text();
+    net=await pair[1].text();
+  }catch(e){
+    fail('게임을 불러오지 못했어요. 사이트 주소로 열어 주세요.');
+    return;
+  }
+  var boot="(async()=>{";
+  var touchLine="if(BUILD==='pc'||e.pointerType==='mouse')return;";
+  var onePad='two=!cpu.on';
+  var mobileBoot="if(BUILD==='mobile'){TOUCH.on=true;tcv.style.display='block';document.body.classList.add('touch');fit();}";
+  if(game.indexOf(boot)<0 || game.indexOf(touchLine)<0 || game.indexOf(onePad)<0 || game.indexOf(mobileBoot)<0){
+    fail('게임 파일을 알아보지 못했어요.');
+    return;
+  }
+  var open='<'+'script';
+  var close='<'+'/'+'script>';
+  game=game.replace('<title>낙서 결투 PC</title>','<title>낙서 결투 온라인</title>');
+  game=game.replace(open+'>',
+    open+' src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js">'+close+
+    open+'>window.__SD_ONLINE=1;window.__SD_TOUCH='+(touch?'true':'false')+';'+close+
+    open+'>');
+  game=game.replace(touchLine, "if(e.pointerType==='mouse')return;");
+  game=game.replace(onePad, 'two=!cpu.on&&!window.__SD_ONLINE');
+  game=game.replace(mobileBoot, "if(BUILD==='mobile'||window.__SD_TOUCH){TOUCH.on=true;tcv.style.display='block';document.body.classList.add('touch');fit();}");
+  game=game.replace(boot, net+'\n'+boot);
+  document.open();
+  document.write(game);
+  document.close();
+})();
+</script>
+</body>
+</html>
