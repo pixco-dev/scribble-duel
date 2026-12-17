@@ -16,14 +16,14 @@ body{min-height:100vh}
 h1{margin:0;font-size:64px;line-height:1;text-align:center;text-shadow:4px 4px 0 #fff, -2px 0 0 var(--ink), 2px 0 0 var(--ink), 0 -2px 0 var(--ink), 0 2px 0 var(--ink)}
 .sub{margin:10px 0 22px;text-align:center;font-size:28px;color:#5c5a55}
 .wrap{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
-@media(max-width:860px){.wrap{grid-template-columns:1fr}h1{font-size:46px}}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}h1{font-size:46px}canvas{order:-1}}
 .card{background:#fff;border:4px solid var(--ink);border-radius:22px;box-shadow:5px 6px 0 rgba(43,43,43,.18);padding:14px}
 textarea{width:100%;resize:vertical;border:3px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);font:18px/1.4 Consolas,monospace;padding:10px 12px}
 #src{height:280px}
 #extra{height:150px;margin-top:8px}
 label{display:block;margin:12px 2px 4px;font-size:24px;font-weight:700}
 .hint{margin:4px 2px 0;font-size:18px;color:#5c5a55;line-height:1.35}
-pre.ex{margin:8px 0 0;padding:8px 10px;background:var(--paper);border:3px solid var(--ink);border-radius:12px;font:16px/1.45 Consolas,monospace;white-space:pre;overflow:auto}
+pre.ex{margin:8px 0 0;padding:8px 10px;background:var(--paper);border:3px solid var(--ink);border-radius:12px;font:22px/1.35 "Gaegu",Consolas,sans-serif;white-space:pre;overflow:auto}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 button{font:700 22px "Gaegu",cursive;background:#ffd23f;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:4px 14px;cursor:pointer}
 button.ghost{background:#fff}
@@ -139,10 +139,15 @@ function loadOne(text, key){
     im.src = m[1];
   });
 }
+const FILL = {tile:'#d9d4ca',tile_top:'#c8e7a8',tile_brick:'#e8d0be',tile_stone:'#d7dbe2',tile_castle:'#c9ced6',tile_crate:'#e8cc90',tile_bridge:'#f3efe4',tile_spikes:'#e8505b',x_glass:'#d5eef8',cannon_small:'#4a4a4a'};
 function drawSprite(name, x, y, w, h){
   const im = img[name];
-  if(!im) return;
-  g.drawImage(im, x, y, w == null ? im.lw : w, h == null ? im.lh : h);
+  if(im){g.drawImage(im, x, y, w == null ? im.lw : w, h == null ? im.lh : h);return;}
+  if(w == null) return;
+  g.fillStyle = FILL[name] || '#ddd';
+  g.strokeStyle = INK;g.lineWidth = 3;
+  g.fillRect(x + 3, y + 3, w - 6, h - 6);
+  g.strokeRect(x + 3, y + 3, w - 6, h - 6);
 }
 function drawArena(){
   const GR = '#c9ccd1';
@@ -372,7 +377,9 @@ document.getElementById('fort').onclick = ()=>{src.value = quoted(FORT);extra.va
 document.getElementById('sway').onclick = ()=>{src.value = quoted(SWAY);extra.value = SWAY_EXTRA;render();};
 document.getElementById('clear').onclick = ()=>{src.value = Array.from({length:ROWS}, ()=>'.'.repeat(COLS)).join('\n');extra.value = '';render();};
 msg.textContent = '타일 불러오는 중';
-fetch('index.html').then(r=>r.text()).then(text=>Promise.all(KEYS.map(k=>loadOne(text, k)))).then(()=>{legend();render();requestAnimationFrame(frame);}).catch(()=>{msg.className = 'warn';msg.textContent = '게임 파일을 못 찾았어요';});
+render();
+requestAnimationFrame(frame);
+fetch('index.html').then(r=>r.text()).then(text=>Promise.all(KEYS.map(k=>loadOne(text, k)))).then(()=>{legend();}).catch(()=>{msg.className = 'warn';msg.textContent = '타일 그림을 못 찾았어요. 칸 색으로 보여 줘요';});
 </script>
 </body>
 </html>
