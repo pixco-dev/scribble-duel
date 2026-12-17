@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>낙서 결투 맵 시험</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#efefec;--ink:#2b2b2b;--line:#c6d2de;--red:#e8505b}
+*{box-sizing:border-box}
+html,body{margin:0;background:#d8d8d2;color:var(--ink);font-family:"Gaegu","Comic Sans MS",cursive}
+body{min-height:100vh}
+.page{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+h1{margin:0;font-size:64px;line-height:1;text-align:center;text-shadow:4px 4px 0 #fff, -2px 0 0 var(--ink), 2px 0 0 var(--ink), 0 -2px 0 var(--ink), 0 2px 0 var(--ink)}
+.sub{margin:10px 0 22px;text-align:center;font-size:28px;color:#5c5a55}
+.wrap{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}h1{font-size:46px}}
+.card{background:#fff;border:4px solid var(--ink);border-radius:22px;box-shadow:5px 6px 0 rgba(43,43,43,.18);padding:14px}
+textarea{width:100%;height:360px;resize:vertical;border:3px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);font:20px/1.45 Consolas,monospace;padding:10px 12px}
+.row{display:flex;gap:8px;margin-top:10px}
+button{font:700 22px "Gaegu",cursive;background:#ffd23f;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:4px 14px;cursor:pointer}
+button.ghost{background:#fff}
+#msg{min-height:28px;margin:8px 2px 0;font-size:22px}
+#msg.warn{color:var(--red)}
+canvas{width:100%;height:auto;background:var(--paper);border:4px solid var(--ink);border-radius:18px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:flex;align-items:center;gap:6px;background:#fff4d6;border:3px solid var(--ink);border-radius:12px;padding:2px 8px 2px 4px;font-size:22px;font-weight:700}
+.chip img{width:36px;height:36px;image-rendering:auto}
+.chip b{font-family:Consolas,monospace;font-size:16px}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>맵 시험</h1>
+  <p class="sub">한 줄 20칸을 11줄 넣으면 맵이 나와요</p>
+  <div class="wrap">
+    <div class="card">
+      <textarea id="src" spellcheck="false" aria-label="맵 글자"></textarea>
+      <div class="row">
+        <button type="button" id="sample">결투장 예시</button>
+        <button type="button" id="clear" class="ghost">지우기</button>
+      </div>
+      <p id="msg"></p>
+      <div class="legend" id="legend"></div>
+    </div>
+    <canvas id="view" width="1280" height="704"></canvas>
+  </div>
+</div>
+<script>
+const COLS = 20, ROWS = 11, T = 64, W = 1280, H = 704;
+const INK = '#2b2b2b';
+const SOLID = new Set(['#','B','C','S','X','W','*','_']);
+const SAMPLE = [
+  'S..................S',
+  'S..................S',
+  'S..................S',
+  'S.......====.......S',
+  'S..................S',
+  'S..===........===..S',
+  'S..................S',
+  'S..................S',
+  'S..................S',
+  '####################',
+  'BBBBBBBBBBBBBBBBBBBB'
+];
+const KEYS = ['tile','tile_top','tile_brick','tile_stone','tile_castle','tile_crate','tile_bridge','tile_spikes','x_glass','background_cloudA','background_cloudB'];
+const LEGEND = [
+  ['.','빈칸',null],
+  ['S','돌기둥','tile_stone'],
+  ['=','발판','tile_bridge'],
+  ['#','땅','tile_top'],
+  ['B','벽돌','tile_brick'],
+  ['C','성벽','tile_castle'],
+  ['X','상자','tile_crate'],
+  ['^','가시','tile_spikes'],
+  ['*','튕김','tile_top'],
+  ['_','얼음','x_glass'],
+  ['~','무너짐','tile_bridge']
+];
+const CLOUDS = [['background_cloudA',80,90,1.2],['background_cloudB',520,150,1],['background_cloudA',900,60,.9],['background_cloudB',1150,210,1.3]];
+const img = {};
+const src = document.getElementById('src');
+const msg = document.getElementById('msg');
+const view = document.getElementById('view');
+const g = view.getContext('2d');
+
+function rng(seed){return function(){seed = (seed * 16807) % 2147483647;return (seed - 1) / 2147483646;};}
+function loadOne(text, key){
+  const m = text.match(new RegExp('"' + key + '":\\s*"(data:image\\/png;base64,[^"]+)"'));
+  if(!m) return Promise.resolve();
+  return new Promise(res=>{
+    const im = new Image();
+    im.onload = ()=>{im.lw = im.naturalWidth / 2;im.lh = im.naturalHeight / 2;img[key] = im;res();};
+    im.onerror = res;
+    im.src = m[1];
+  });
+}
+function drawSprite(name, x, y, w, h){
+  const im = img[name];
+  if(!im) return;
+  g.drawImage(im, x, y, w == null ? im.lw : w, h == null ? im.lh : h);
+}
+function drawArena(){
+  const GR = '#c9ccd1';
+  g.save();
+  g.lineCap = 'round';
+  g.lineJoin = 'round';
+  const wob = (x, y, k)=>[x + Math.sin(x * .13 + y * .07 + k) * 1.4, y + Math.cos(x * .09 + y * .11 + k) * 1.4];
+  const line = (pts, c, w)=>{
+    g.strokeStyle = c || GR;g.lineWidth = w || 3;g.beginPath();
+    pts.forEach(([x, y], i)=>{const p = wob(x, y, i);i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]);});
+    g.stroke();
+  };
+  const R = rng(4242);
+  for(let x = 96;x < W - 80;x += 34 + R() * 8){
+    const r = 10 + R() * 2;
+    g.fillStyle = '#ffffff';g.strokeStyle = GR;g.lineWidth = 2.5;
+    g.beginPath();g.arc(x, 236 - r, r, 0, 7);g.fill();g.stroke();
+  }
+  line([[64, 240],[W - 64, 240]]);
+  line([[64, 252],[W - 64, 252]]);
+  const bot = 576, top = 330, aw = (W - 128) / 3;
+  for(let k = 0;k <= 3;k++) line([[64 + k * aw, bot],[64 + k * aw, 252]]);
+  for(let k = 0;k < 3;k++){
+    g.strokeStyle = GR;g.lineWidth = 3;g.beginPath();
+    g.ellipse(64 + k * aw + aw / 2, top + 40, aw / 2 - 26, 90, 0, Math.PI, 0);
+    g.stroke();
+    line([[64 + k * aw + 26, top + 40],[64 + k * aw + 26, bot]]);
+    line([[64 + (k + 1) * aw - 26, top + 40],[64 + (k + 1) * aw - 26, bot]]);
+  }
+  for(const [x, c] of [[64 + aw, '#fc5c65'],[64 + 2 * aw, '#3aa6dd']]){
+    g.fillStyle = c;g.strokeStyle = INK;g.lineWidth = 3;g.beginPath();
+    g.moveTo(x - 22, 262);g.lineTo(x + 22, 262);g.lineTo(x + 22, 350);g.lineTo(x, 334);g.lineTo(x - 22, 350);g.closePath();
+    g.fill();g.stroke();
+  }
+  g.restore();
+}
+function parse(text){
+  const lines = text.replace(/\r/g, '').split('\n').map(s=>s.trim()).filter(s=>s && s !== '[' && s !== ']');
+  const rows = lines.map(s=>{
+    s = s.replace(/,$/, '').trim();
+    if((s.startsWith("'") && s.endsWith("'")) || (s.startsWith('"') && s.endsWith('"'))) s = s.slice(1, -1);
+    return s;
+  }).filter(s=>s.length);
+  return rows.slice(0, ROWS);
+}
+function cell(rows, c, r){
+  if(r < 0 || r >= rows.length) return '.';
+  return rows[r][c] || '.';
+}
+function tileOf(rows, c, r){
+  const ch = cell(rows, c, r);
+  if(ch === '#') return SOLID.has(cell(rows, c, r - 1)) ? 'tile' : 'tile_top';
+  return {B:'tile_brick',C:'tile_castle',S:'tile_stone',X:'tile_crate','=':'tile_bridge','~':'tile_bridge','^':'tile_spikes','*':'tile_top','_':'x_glass'}[ch] || null;
+}
+function sameArena(rows){
+  return rows.length === ROWS && rows.every((row, i)=>row === SAMPLE[i]);
+}
+function render(){
+  const rows = parse(src.value);
+  const bad = [];
+  rows.forEach((row, i)=>{if(row.length !== COLS) bad.push(i + 1);});
+  const unknown = new Set();
+  const known = new Set(['.','#','B','C','S','X','=','~','^','*','_']);
+  rows.forEach(row=>{for(const ch of row) if(!known.has(ch)) unknown.add(ch);});
+  if(rows.length < ROWS) {msg.className = 'warn';msg.textContent = '11줄이 필요해요. 지금 ' + rows.length + '줄';}
+  else if(bad.length) {msg.className = 'warn';msg.textContent = bad.join(', ') + '번째 줄은 20칸이 아니에요';}
+  else if(unknown.size) {msg.className = 'warn';msg.textContent = '모르는 글자 ' + [...unknown].join(' ');}
+  else {msg.className = '';msg.textContent = sameArena(rows) ? '결투장' : '11줄 맵';}
+
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = '#efefec';
+  g.fillRect(0, 0, W, H);
+  for(const [name, x, y, s] of CLOUDS) drawSprite(name, x, y, s * 128, s * 64);
+  if(sameArena(rows)) drawArena();
+  for(let r = 0;r < ROWS;r++) for(let c = 0;c < COLS;c++){
+    const n = tileOf(rows, c, r);
+    if(n) drawSprite(n, c * T, r * T, T, T);
+  }
+}
+function legend(){
+  const box = document.getElementById('legend');
+  box.innerHTML = '';
+  for(const [ch, name, key] of LEGEND){
+    const el = document.createElement('div');
+    el.className = 'chip';
+    if(key && img[key]){
+      const im = document.createElement('img');
+      im.src = img[key].src;
+      im.alt = name;
+      el.appendChild(im);
+    }
+    const b = document.createElement('b');
+    b.textContent = ch;
+    el.appendChild(b);
+    el.appendChild(document.createTextNode(name));
+    box.appendChild(el);
+  }
+}
+src.value = SAMPLE.map(row=>"'" + row + "',").join('\n');
+src.addEventListener('input', render);
+document.getElementById('sample').onclick = ()=>{src.value = SAMPLE.map(row=>"'" + row + "',").join('\n');render();};
+document.getElementById('clear').onclick = ()=>{src.value = Array.from({length:ROWS}, ()=>'.'.repeat(COLS)).join('\n');render();};
+msg.textContent = '타일 불러오는 중';
+fetch('index.html').then(r=>r.text()).then(text=>Promise.all(KEYS.map(k=>loadOne(text, k)))).then(()=>{legend();render();}).catch(()=>{msg.className = 'warn';msg.textContent = '게임 파일을 못 찾았어요';});
+</script>
+</body>
+</html>
