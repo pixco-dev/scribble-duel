@@ -2,7 +2,7 @@
 var NET={
   on:false, live:false, role:0, phase:'pick', sel:0, code:'', join:'',
   status:'', peer:null, conn:null, gen:0, going:false, leaving:false,
-  frame:0, sent:0, delay:8, waitT:0, rng:1, buf:[{},{}], _inp:null, psig:''
+  frame:0, sent:0, delay:3, waitT:0, goodT:0, rng:1, buf:[{},{}], _inp:null, psig:''
 };
 var ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 var realRandom=Math.random;
@@ -49,7 +49,7 @@ function netSend(m){
 function netReset(){
   NET.gen++;
   NET.live=false; NET.on=false; NET.going=false; NET._inp=null;
-  NET.frame=0; NET.sent=0; NET.buf=[{},{}]; NET.psig=''; NET.waitT=0;
+  NET.frame=0; NET.sent=0; NET.buf=[{},{}]; NET.psig=''; NET.waitT=0; NET.goodT=0;
   acc=0;
   var c=NET.conn, p=NET.peer;
   NET.conn=null; NET.peer=null;
@@ -170,7 +170,7 @@ function applyPicks(p){
 function beginOnlineMatch(seed){
   if(NET.live) return;
   NET.rng=seed>>>0||1;
-  NET.frame=0; NET.sent=0; NET.buf=[{},{}]; NET.delay=8; NET.waitT=0; NET.acc=0; NET._inp=null;
+  NET.frame=0; NET.sent=0; NET.buf=[{},{}]; NET.delay=3; NET.waitT=0; NET.goodT=0; NET.acc=0; NET._inp=null;
   NET.live=true; NET.going=true; paused=false;
   simCall(function(){ startMatch(); });
 }
@@ -285,10 +285,13 @@ function netPump(dt){
     }
     if(NET.buf[0][NET.frame]==null || NET.buf[1][NET.frame]==null){
       NET.waitT+=STEP;
-      if(NET.waitT>0.45 && NET.delay<18){ NET.delay++; NET.waitT=0; }
+      NET.goodT=0;
+      if(NET.frame>45 && NET.waitT>=STEP*4 && NET.delay<6){ NET.delay++; NET.waitT=0; }
       break;
     }
     NET.waitT=0;
+    NET.goodT=(NET.goodT||0)+STEP;
+    if(NET.goodT>1.5 && NET.delay>2){ NET.delay--; NET.goodT=0; }
     NET._inp=[unpackInp(NET.buf[0][NET.frame]), unpackInp(NET.buf[1][NET.frame])];
     delete NET.buf[0][NET.frame];
     delete NET.buf[1][NET.frame];

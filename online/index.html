@@ -27,7 +27,7 @@ p{margin:0;font-size:24px;line-height:1.45}
   var phone=matchMedia('(hover: none) and (pointer: coarse)').matches;
   var game, net;
   try{
-    var pair=await Promise.all([fetch('../index.html'), fetch('net.js?v=3')]);
+    var pair=await Promise.all([fetch('../index.html'), fetch('net.js?v=4')]);
     if(!pair[0].ok || !pair[1].ok) throw new Error('load');
     game=await pair[0].text();
     net=await pair[1].text();
