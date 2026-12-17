@@ -24,10 +24,10 @@ p{margin:0;font-size:24px;line-height:1.45}
 (async function(){
   var msg=document.getElementById('msg');
   function fail(s){ msg.textContent=s; }
-  var touch=matchMedia('(pointer:coarse)').matches || Math.min(screen.width,screen.height)<700;
+  var phone=matchMedia('(hover: none) and (pointer: coarse)').matches;
   var game, net;
   try{
-    var pair=await Promise.all([fetch('../index.html'), fetch('net.js?v=2')]);
+    var pair=await Promise.all([fetch('../index.html'), fetch('net.js?v=3')]);
     if(!pair[0].ok || !pair[1].ok) throw new Error('load');
     game=await pair[0].text();
     net=await pair[1].text();
@@ -48,11 +48,11 @@ p{margin:0;font-size:24px;line-height:1.45}
   game=game.replace('<title>낙서 결투 PC</title>','<title>낙서 결투 온라인</title>');
   game=game.replace(open+'>',
     open+' src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js">'+close+
-    open+'>window.__SD_ONLINE=1;window.__SD_TOUCH='+(touch?'true':'false')+';'+close+
+    open+'>window.__SD_ONLINE=1;window.__SD_TOUCH='+(phone?'true':'false')+';'+close+
     open+'>');
-  game=game.replace(touchLine, "if(e.pointerType==='mouse')return;");
+  if(phone) game=game.replace(touchLine, "if(e.pointerType==='mouse')return;");
   game=game.replace(onePad, 'two=!cpu.on&&!window.__SD_ONLINE');
-  game=game.replace(mobileBoot, "if(BUILD==='mobile'||window.__SD_TOUCH){TOUCH.on=true;tcv.style.display='block';document.body.classList.add('touch');fit();}");
+  if(phone) game=game.replace(mobileBoot, "if(BUILD==='mobile'||window.__SD_TOUCH){TOUCH.on=true;tcv.style.display='block';document.body.classList.add('touch');fit();}");
   game=game.replace(boot, net+'\n'+boot);
   document.open();
   document.write(game);
