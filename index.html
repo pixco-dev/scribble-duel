@@ -3375,9 +3375,13 @@ function previewRender(){
     ctx.fillStyle='#fc5c65';ctx.fill();ctx.lineWidth=3;ctx.stroke();ctx.restore();
   }
   for(const cn of level.cannons||[]){ctx.save();ctx.translate(cn.c*T+32-cn.dir*cn.recoil*6,cn.r*T+34);ctx.scale(cn.dir,1);img('cannon_small',-30,-30,60,60);if(cn.t<.7&&Math.floor(cn.t*10)%2===0){ctx.beginPath();ctx.arc(30,-2,9,0,7);ctx.fillStyle='#fc5c65';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=INK;ctx.stroke();}ctx.restore();}
-  for(const s of shots)if(s.type==='ball'){ctx.save();ctx.translate(s.x,s.y);ctx.rotate(Math.atan2(s.vy,s.vx));img('x_bullet',-18,-18,36,36);ctx.restore();}
-  for(const q of parts)if(q.k==='dot'){ctx.beginPath();ctx.arc(q.x,q.y,Math.max(.5,q.r),0,7);ctx.fillStyle=q.c;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=INK;ctx.stroke();}
-  if(level.windState){const w=level.windState;if(w.phase==='warn'&&Math.floor(time*6)%2===0)text(w.dir>0?'바람이 불어요  →→':'←←  바람이 불어요',W/2,190,40,INK);if(w.phase==='gust')text(w.dir>0?'→→→':'←←←',W/2,190,40,GREY);}
+  for(const s of shots)if(s.type==='ball'){ctx.save();ctx.translate(s.x,s.y);ctx.beginPath();ctx.arc(0,0,s.r||15,0,7);ctx.fillStyle='#2b2b2b';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#2b2b2b';ctx.stroke();ctx.beginPath();ctx.arc(-5,-5,5,0,7);ctx.fillStyle='#ffffff';ctx.fill();ctx.restore();}
+  for(const q of parts){
+    if(q.k==='img'){const k=1-q.life/q.max,s=q.s0+(q.s1-q.s0)*k;ctx.save();ctx.globalAlpha=1-k*k;ctx.translate(q.x,q.y);ctx.rotate(q.rot||0);img(q.n,-32*s,-32*s,64*s,64*s);ctx.restore();}
+    else if(q.k==='dot'&&q.g===0){const dir=Math.sign(q.vx)||1;ctx.save();ctx.strokeStyle=level.windState&&level.windState.phase==='warn'?INK:'#9aa0a6';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(q.x-dir*34,q.y);ctx.stroke();ctx.restore();}
+    else if(q.k==='dot'){ctx.beginPath();ctx.arc(q.x,q.y,Math.max(.5,q.r),0,7);ctx.fillStyle=q.c;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=INK;ctx.stroke();}
+  }
+  if(level.windState){const w=level.windState;if(w.phase==='warn'&&Math.floor(time*6)%2===0)text('바람이 불어요',W/2,190,44,INK);else if(w.phase==='gust')text('바람',W/2,180,52,INK);}
 }
 function previewFrame(now){
   const raw=last?(now-last)/1000:.016;last=now;const d=Math.min(.05,raw);
