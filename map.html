@@ -18,8 +18,12 @@ h1{margin:0;font-size:64px;line-height:1;text-align:center;text-shadow:4px 4px 0
 .wrap{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}h1{font-size:46px}}
 .card{background:#fff;border:4px solid var(--ink);border-radius:22px;box-shadow:5px 6px 0 rgba(43,43,43,.18);padding:14px}
-textarea{width:100%;height:360px;resize:vertical;border:3px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);font:20px/1.45 Consolas,monospace;padding:10px 12px}
-.row{display:flex;gap:8px;margin-top:10px}
+textarea{width:100%;resize:vertical;border:3px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);font:18px/1.4 Consolas,monospace;padding:10px 12px}
+#src{height:280px}
+#extra{height:150px;margin-top:8px}
+label{display:block;margin:12px 2px 4px;font-size:24px;font-weight:700}
+.hint{margin:4px 2px 0;font-size:18px;color:#5c5a55;line-height:1.3}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 button{font:700 22px "Gaegu",cursive;background:#ffd23f;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:4px 14px;cursor:pointer}
 button.ghost{background:#fff}
 #msg{min-height:28px;margin:8px 2px 0;font-size:22px}
@@ -37,9 +41,15 @@ canvas{width:100%;height:auto;background:var(--paper);border:4px solid var(--ink
   <p class="sub">한 줄 20칸을 11줄 넣으면 맵이 나와요</p>
   <div class="wrap">
     <div class="card">
+      <label for="src">맵</label>
       <textarea id="src" spellcheck="false" aria-label="맵 글자"></textarea>
+      <label for="extra">대포, 바람, 움직이는 발판</label>
+      <textarea id="extra" spellcheck="false" aria-label="대포 바람 발판"></textarea>
+      <p class="hint">바람<br>대포 칸 줄 방향<br>발판 시작칸 시작줄 끝칸 끝줄 너비</p>
       <div class="row">
-        <button type="button" id="sample">결투장 예시</button>
+        <button type="button" id="sample">결투장</button>
+        <button type="button" id="fort">대포 요새</button>
+        <button type="button" id="sway">흔들 발판</button>
         <button type="button" id="clear" class="ghost">지우기</button>
       </div>
       <p id="msg"></p>
@@ -65,7 +75,32 @@ const SAMPLE = [
   '####################',
   'BBBBBBBBBBBBBBBBBBBB'
 ];
-const KEYS = ['tile','tile_top','tile_brick','tile_stone','tile_castle','tile_crate','tile_bridge','tile_spikes','x_glass','background_cloudA','background_cloudB'];
+const FORT = [
+  '....................',
+  '....................',
+  '....................',
+  '.......======.......',
+  '....................',
+  'BB................BB',
+  'BB..===......===..BB',
+  'BB................BB',
+  'BB................BB',
+  'BB####........####BB',
+  'BBBBBB........BBBBBB'
+];
+const FORT_EXTRA = [
+  '바람',
+  '대포 1 4 >',
+  '대포 18 4 <',
+  '대포 1 8 >',
+  '대포 18 8 <'
+].join('\n');
+const SWAY_EXTRA = [
+  '발판 5 9 12 9 3',
+  '발판 6 6 8 6 2',
+  '발판 11 3 11 7 2'
+].join('\n');
+const KEYS = ['tile','tile_top','tile_brick','tile_stone','tile_castle','tile_crate','tile_bridge','tile_spikes','x_glass','background_cloudA','background_cloudB','cannon_small'];
 const LEGEND = [
   ['.','빈칸',null],
   ['S','돌기둥','tile_stone'],
@@ -82,6 +117,7 @@ const LEGEND = [
 const CLOUDS = [['background_cloudA',80,90,1.2],['background_cloudB',520,150,1],['background_cloudA',900,60,.9],['background_cloudB',1150,210,1.3]];
 const img = {};
 const src = document.getElementById('src');
+const extra = document.getElementById('extra');
 const msg = document.getElementById('msg');
 const view = document.getElementById('view');
 const g = view.getContext('2d');
@@ -158,27 +194,136 @@ function tileOf(rows, c, r){
 function sameArena(rows){
   return rows.length === ROWS && rows.every((row, i)=>row === SAMPLE[i]);
 }
+let rows = [];
+let wind = null;
+let cannons = [];
+let plats = [];
+let balls = [];
+let gust = [];
+let clock = 0;
+const DIR = {'>':1,'<':-1,'오른쪽':1,'왼쪽':-1,'우':1,'좌':-1,'1':1,'-1':-1,'right':1,'left':-1};
+function cleanLines(text){
+  return text.replace(/\r/g, '').split('\n').map(s=>{
+    s = s.trim().replace(/,$/, '').trim();
+    if((s.startsWith("'") && s.endsWith("'")) || (s.startsWith('"') && s.endsWith('"'))) s = s.slice(1, -1);
+    return s;
+  }).filter(s=>s && s !== '[' && s !== ']');
+}
+function readSetup(){
+  const bad = [];
+  wind = null; cannons = []; plats = []; balls = [];
+  cleanLines(extra.value).forEach(s=>{
+    if(/^(바람|wind)$/i.test(s)){wind = {t:2.2, phase:'calm', dir:1};return;}
+    let m = s.match(/^(?:대포|cannon)\s+(-?\d+)\s+(-?\d+)\s+(\S+)(?:\s+([\d.]+))?/i);
+    if(m){
+      const dir = DIR[m[3]];
+      if(!dir){bad.push(s);return;}
+      cannons.push({c:+m[1], r:+m[2], dir, period:m[4] ? +m[4] : 4.5, t:1.2, recoil:0});
+      return;
+    }
+    m = s.match(/^(?:발판|plat)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s+([\d.]+))?/i);
+    if(m){
+      const w = +m[5];
+      plats.push({x0:+m[1]*T, y0:+m[2]*T, x1:+m[3]*T, y1:+m[4]*T, w:w*T, tiles:w, period:m[6] ? +m[6] : 4, phase:plats.length * .3, x:+m[1]*T, y:+m[2]*T});
+      return;
+    }
+    bad.push(s);
+  });
+  return bad;
+}
 function render(){
-  const rows = parse(src.value);
+  rows = parse(src.value);
   const bad = [];
   rows.forEach((row, i)=>{if(row.length !== COLS) bad.push(i + 1);});
   const unknown = new Set();
   const known = new Set(['.','#','B','C','S','X','=','~','^','*','_']);
   rows.forEach(row=>{for(const ch of row) if(!known.has(ch)) unknown.add(ch);});
+  const setupBad = readSetup();
+  const bits = [];
+  if(wind) bits.push('바람');
+  if(cannons.length) bits.push('대포 ' + cannons.length);
+  if(plats.length) bits.push('발판 ' + plats.length);
   if(rows.length < ROWS) {msg.className = 'warn';msg.textContent = '11줄이 필요해요. 지금 ' + rows.length + '줄';}
   else if(bad.length) {msg.className = 'warn';msg.textContent = bad.join(', ') + '번째 줄은 20칸이 아니에요';}
   else if(unknown.size) {msg.className = 'warn';msg.textContent = '모르는 글자 ' + [...unknown].join(' ');}
-  else {msg.className = '';msg.textContent = sameArena(rows) ? '결투장' : '11줄 맵';}
-
+  else if(setupBad.length) {msg.className = 'warn';msg.textContent = '못 읽은 설정 ' + setupBad[0];}
+  else {msg.className = '';msg.textContent = (sameArena(rows) ? '결투장' : '11줄 맵') + (bits.length ? ' · ' + bits.join(', ') : '');}
+}
+function draw(){
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.fillStyle = '#efefec';
   g.fillRect(0, 0, W, H);
-  for(const [name, x, y, s] of CLOUDS) drawSprite(name, x, y, s * 128, s * 64);
+  for(const [name, x, y, s] of CLOUDS){
+    const drift = wind && wind.phase === 'gust' ? wind.dir * ((clock * 40) % 80) : 0;
+    drawSprite(name, x + drift, y, s * 128, s * 64);
+  }
   if(sameArena(rows)) drawArena();
   for(let r = 0;r < ROWS;r++) for(let c = 0;c < COLS;c++){
     const n = tileOf(rows, c, r);
     if(n) drawSprite(n, c * T, r * T, T, T);
   }
+  for(const pl of plats) for(let k = 0;k < pl.tiles;k++) drawSprite('tile_bridge', pl.x + k * T, pl.y, T, T);
+  for(const cn of cannons){
+    g.save();
+    g.translate(cn.c * T + 32 - cn.dir * cn.recoil * 6, cn.r * T + 34);
+    g.scale(cn.dir, 1);
+    drawSprite('cannon_small', -30, -30, 60, 60);
+    if(cn.t < .7 && Math.floor(cn.t * 10) % 2 === 0){
+      g.beginPath();g.arc(30, -2, 9, 0, 7);g.fillStyle = '#fc5c65';g.fill();g.lineWidth = 2;g.strokeStyle = INK;g.stroke();
+    }
+    g.restore();
+  }
+  for(const b of balls){
+    g.beginPath();g.arc(b.x, b.y, 15, 0, 7);g.fillStyle = '#2b2b2b';g.fill();
+    g.beginPath();g.arc(b.x - 4, b.y - 4, 5, 0, 7);g.fillStyle = '#ffffff';g.fill();
+  }
+  if(wind && wind.phase !== 'calm'){
+    g.strokeStyle = wind.phase === 'gust' ? '#9aa0a6' : INK;
+    g.lineWidth = 4;g.lineCap = 'round';
+    const dir = wind.dir;
+    for(const p of gust){
+      g.beginPath();g.moveTo(p.x, p.y);g.lineTo(p.x + dir * 28, p.y);g.stroke();
+    }
+    g.font = '700 40px Gaegu, cursive';g.fillStyle = INK;g.textAlign = 'center';
+    g.fillText(wind.phase === 'gust' ? '바람' : '바람이 와요', W / 2, 180);
+  }
+}
+function step(dt){
+  clock += dt;
+  for(const pl of plats){
+    const ph = (Math.sin((clock / pl.period + pl.phase) * Math.PI * 2) + 1) / 2;
+    pl.x = pl.x0 + (pl.x1 - pl.x0) * ph;
+    pl.y = pl.y0 + (pl.y1 - pl.y0) * ph;
+  }
+  for(const cn of cannons){
+    cn.t -= dt;cn.recoil = Math.max(0, cn.recoil - dt * 4);
+    if(cn.t <= 0){
+      cn.t = cn.period;cn.recoil = 1;
+      const x = cn.dir > 0 ? (cn.c + 1) * T + 14 : cn.c * T - 14;
+      balls.push({x, y:cn.r * T + 30, vx:cn.dir * 720, vy:-80});
+    }
+  }
+  for(const b of balls){b.vy += 260 * dt;b.x += b.vx * dt;b.y += b.vy * dt;}
+  balls = balls.filter(b=>b.x > -40 && b.x < W + 40 && b.y < H + 40);
+  if(wind){
+    wind.t -= dt;
+    if(wind.t <= 0){
+      if(wind.phase === 'calm'){wind.phase = 'warn';wind.t = 1.1;wind.dir = Math.random() < .5 ? -1 : 1;}
+      else if(wind.phase === 'warn'){wind.phase = 'gust';wind.t = 2.6;}
+      else {wind.phase = 'calm';wind.t = 4;}
+    }
+    if(wind.phase === 'gust' && Math.random() < .7) gust.push({x:wind.dir > 0 ? -10 : W + 10, y:80 + Math.random() * (H - 160), vx:wind.dir * 900});
+  } else gust = [];
+  for(const p of gust) p.x += p.vx * dt;
+  gust = gust.filter(p=>p.x > -40 && p.x < W + 40);
+}
+let last = 0;
+function frame(now){
+  const dt = Math.min(.05, last ? (now - last) / 1000 : .016);
+  last = now;
+  step(dt);
+  draw();
+  requestAnimationFrame(frame);
 }
 function legend(){
   const box = document.getElementById('legend');
@@ -199,12 +344,29 @@ function legend(){
     box.appendChild(el);
   }
 }
-src.value = SAMPLE.map(row=>"'" + row + "',").join('\n');
+const SWAY = [
+  '....................',
+  '....................',
+  '........====........',
+  '....................',
+  '....................',
+  '.===............===.',
+  '....................',
+  '..==............==..',
+  '....................',
+  '#####..........#####',
+  'BBBBB..........BBBBB'
+];
+function quoted(lines){return lines.map(row=>"'" + row + "',").join('\n');}
+src.value = quoted(SAMPLE);
 src.addEventListener('input', render);
-document.getElementById('sample').onclick = ()=>{src.value = SAMPLE.map(row=>"'" + row + "',").join('\n');render();};
-document.getElementById('clear').onclick = ()=>{src.value = Array.from({length:ROWS}, ()=>'.'.repeat(COLS)).join('\n');render();};
+extra.addEventListener('input', render);
+document.getElementById('sample').onclick = ()=>{src.value = quoted(SAMPLE);extra.value = '';render();};
+document.getElementById('fort').onclick = ()=>{src.value = quoted(FORT);extra.value = FORT_EXTRA;render();};
+document.getElementById('sway').onclick = ()=>{src.value = quoted(SWAY);extra.value = SWAY_EXTRA;render();};
+document.getElementById('clear').onclick = ()=>{src.value = Array.from({length:ROWS}, ()=>'.'.repeat(COLS)).join('\n');extra.value = '';render();};
 msg.textContent = '타일 불러오는 중';
-fetch('index.html').then(r=>r.text()).then(text=>Promise.all(KEYS.map(k=>loadOne(text, k)))).then(()=>{legend();render();}).catch(()=>{msg.className = 'warn';msg.textContent = '게임 파일을 못 찾았어요';});
+fetch('index.html').then(r=>r.text()).then(text=>Promise.all(KEYS.map(k=>loadOne(text, k)))).then(()=>{legend();render();requestAnimationFrame(frame);}).catch(()=>{msg.className = 'warn';msg.textContent = '게임 파일을 못 찾았어요';});
 </script>
 </body>
 </html>
