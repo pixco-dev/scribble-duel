@@ -12,24 +12,33 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:#d8d8d2;color:var(--ink);font-family:"Gaegu","Comic Sans MS",cursive}
 body{min-height:100vh}
-.page{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+.page{max-width:1100px;margin:0 auto;padding:28px 20px 48px}
 h1{margin:0;font-size:64px;line-height:1;text-align:center;text-shadow:4px 4px 0 #fff, -2px 0 0 var(--ink), 2px 0 0 var(--ink), 0 -2px 0 var(--ink), 0 2px 0 var(--ink)}
 .sub{margin:10px 0 22px;text-align:center;font-size:28px;color:#5c5a55}
-.wrap{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
-@media(max-width:860px){.wrap{grid-template-columns:1fr}h1{font-size:46px}canvas{order:-1}}
+.wrap{display:flex;flex-direction:column;gap:18px}
+@media(max-width:860px){h1{font-size:46px}}
 .card{background:#fff;border:4px solid var(--ink);border-radius:22px;box-shadow:5px 6px 0 rgba(43,43,43,.18);padding:14px}
-textarea{width:100%;resize:vertical;border:3px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);font:18px/1.4 Consolas,monospace;padding:10px 12px}
-#src{height:280px}
-#extra{height:150px;margin-top:8px}
+textarea{width:100%;resize:vertical;border:3px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);font:16px/1.45 Consolas,monospace;padding:10px 12px}
+#out{height:168px;margin-top:8px}
 label{display:block;margin:12px 2px 4px;font-size:24px;font-weight:700}
 .hint{margin:4px 2px 0;font-size:18px;color:#5c5a55;line-height:1.35}
-pre.ex{margin:8px 0 0;padding:8px 10px;background:var(--paper);border:3px solid var(--ink);border-radius:12px;font:22px/1.35 "Gaegu",Consolas,sans-serif;white-space:pre;overflow:auto}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.row,.palette,.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.palette,.tools{margin-top:4px}
+.row{margin-top:10px}
 button{font:700 22px "Gaegu",cursive;background:#ffd23f;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:4px 14px;cursor:pointer}
-button.ghost{background:#fff}
+.palette button,.tools button,button.ghost{background:#fff}
+button.on{background:#ffd23f}
+.palette button{display:flex;align-items:center;gap:6px}
+.palette img{width:28px;height:28px}
+.gridwrap{overflow-x:auto;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(20,minmax(28px,1fr));gap:3px;min-width:640px}
+.cell{position:relative;aspect-ratio:1;border:2px solid var(--ink);border-radius:7px;padding:0;background:#efefec center/100% 100% no-repeat;overflow:hidden}
+.cell img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;pointer-events:none}
+.wlab{display:flex;align-items:center;gap:6px;font-size:22px;font-weight:700}
+.wlab input{width:64px;border:3px solid var(--ink);border-radius:10px;background:var(--paper);font:700 20px Consolas,monospace;padding:2px 8px}
 #msg{min-height:28px;margin:8px 2px 0;font-size:22px}
 #msg.warn{color:var(--red)}
-canvas{width:100%;height:auto;background:var(--paper);border:4px solid var(--ink);border-radius:18px;display:block}
+#game{width:100%;aspect-ratio:1280/704;border:4px solid var(--ink);border-radius:18px;background:var(--paper);display:block}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{display:flex;align-items:center;gap:6px;background:#fff4d6;border:3px solid var(--ink);border-radius:12px;padding:2px 8px 2px 4px;font-size:22px;font-weight:700}
 .chip img{width:36px;height:36px;image-rendering:auto}
@@ -39,29 +48,31 @@ canvas{width:100%;height:auto;background:var(--paper);border:4px solid var(--ink
 <body>
 <div class="page">
   <h1>맵 시험</h1>
-  <p class="sub">한 줄 20칸을 11줄 넣으면 맵이 나와요</p>
+  <p class="sub">블록을 찍으면 맵이 되고, 나온 글자를 복사할 수 있어요</p>
   <div class="wrap">
     <div class="card">
-      <label for="src">맵</label>
-      <textarea id="src" spellcheck="false" aria-label="맵 글자"></textarea>
-      <label for="extra">대포, 바람, 움직이는 발판</label>
-      <textarea id="extra" spellcheck="false" aria-label="대포 바람 발판"></textarea>
-      <p class="hint">맵 아래에 이렇게 이어서 적어요. 칸과 줄은 왼쪽 위가 0이에요.</p>
-      <pre class="ex">바람
-대포 1 4 &gt;
-대포 18 4 &lt;
-발판 5 9 12 9 3</pre>
-      <p class="hint">&gt; 는 오른쪽, &lt; 는 왼쪽. 발판은 시작칸, 시작줄, 끝칸, 끝줄, 너비.</p>
+      <div class="palette" id="palette"></div>
+      <div class="tools">
+        <button type="button" id="wind">바람</button>
+        <label class="wlab">발판 너비 <input id="platw" value="3" inputmode="decimal"></label>
+      </div>
+      <p class="hint" id="hintline">블록을 고르고 칸을 찍어요.</p>
+      <div class="gridwrap"><div class="grid" id="grid"></div></div>
+      <div class="row" id="placed"></div>
+      <label for="out">나온 글자</label>
+      <textarea id="out" readonly spellcheck="false" aria-label="나온 글자"></textarea>
       <div class="row">
-        <button type="button" id="sample">결투장</button>
-        <button type="button" id="fort">대포 요새</button>
-        <button type="button" id="sway">흔들 발판</button>
+        <button type="button" id="copy">복사</button>
+        <button type="button" id="sample" class="ghost">결투장</button>
+        <button type="button" id="fort" class="ghost">대포 요새</button>
+        <button type="button" id="sway" class="ghost">흔들 발판</button>
         <button type="button" id="clear" class="ghost">지우기</button>
       </div>
       <p id="msg"></p>
-      <div class="legend" id="legend"></div>
+      <textarea id="src" hidden></textarea>
+      <textarea id="extra" hidden></textarea>
     </div>
-    <canvas id="view" width="1280" height="704"></canvas>
+    <iframe id="game" title="맵 미리보기" src="index.html?preview=1"></iframe>
   </div>
 </div>
 <script>
@@ -125,8 +136,7 @@ const img = {};
 const src = document.getElementById('src');
 const extra = document.getElementById('extra');
 const msg = document.getElementById('msg');
-const view = document.getElementById('view');
-const g = view.getContext('2d');
+const game = document.getElementById('game');
 
 function rng(seed){return function(){seed = (seed * 16807) % 2147483647;return (seed - 1) / 2147483646;};}
 function loadOne(text, key){
@@ -336,24 +346,149 @@ function frame(now){
   draw();
   requestAnimationFrame(frame);
 }
-function legend(){
-  const box = document.getElementById('legend');
-  box.innerHTML = '';
-  for(const [ch, name, key] of LEGEND){
-    const el = document.createElement('div');
-    el.className = 'chip';
-    if(key && img[key]){
-      const im = document.createElement('img');
-      im.src = img[key].src;
-      im.alt = name;
-      el.appendChild(im);
-    }
-    const b = document.createElement('b');
-    b.textContent = ch;
-    el.appendChild(b);
-    el.appendChild(document.createTextNode(name));
-    box.appendChild(el);
+const COLOR = {'.':'#efefec',S:'#e7d3b8','=':'#d4e6f8','#':'#d5edc2',B:'#f3d2b8',C:'#e3e3e3',X:'#f6e4b4','^':'#f8cfd2','*':'#e5f6c4',_:'#d7f2f8','~':'#f3ead6'};
+let grid = [];
+let brush = 'S';
+let edWind = false;
+let edCannons = [];
+let edPlats = [];
+let platStart = null;
+const out = document.getElementById('out');
+const platw = document.getElementById('platw');
+function blockButton(ch, name, key, mark){
+  const b = document.createElement('button');
+  b.type = 'button';
+  if(brush === mark) b.className = 'on';
+  if(key && img[key]){
+    const im = document.createElement('img');
+    im.src = img[key].src;
+    im.alt = name;
+    b.appendChild(im);
   }
+  b.appendChild(document.createTextNode(name));
+  b.onclick = ()=>{brush = mark;platStart = null;buildPalette();hint();};
+  return b;
+}
+function buildPalette(){
+  const box = document.getElementById('palette');
+  box.innerHTML = '';
+  for(const [ch, name, key] of LEGEND) box.appendChild(blockButton(ch, name, key, ch));
+  box.appendChild(blockButton('>', '대포 오른쪽', 'cannon_small', '>'));
+  box.appendChild(blockButton('<', '대포 왼쪽', 'cannon_small', '<'));
+  box.appendChild(blockButton('P', '움직이는 발판', 'tile_bridge', 'P'));
+}
+function hint(){
+  const el = document.getElementById('hintline');
+  if(brush === '>' || brush === '<') el.textContent = '대포를 놓을 칸을 찍어요. 같은 칸을 다시 찍으면 빼요.';
+  else if(brush === 'P') el.textContent = platStart ? '끝 칸을 찍어요.' : '시작 칸을 찍고, 이어서 끝 칸을 찍어요.';
+  else el.textContent = '블록을 고르고 칸을 찍어요.';
+}
+function writeOut(){
+  src.value = quoted(grid.map(row=>row.join('')));
+  const lines = [];
+  if(edWind) lines.push('바람');
+  edCannons.forEach(cn=>lines.push('대포 ' + cn.c + ' ' + cn.r + ' ' + (cn.dir > 0 ? '>' : '<')));
+  edPlats.forEach(p=>lines.push('발판 ' + [p.c0, p.r0, p.c1, p.r1, p.w].join(' ')));
+  extra.value = lines.join('\n');
+  out.value = extra.value ? src.value + '\n' + extra.value : src.value;
+  render();
+  paintGrid();
+  pushPreview();
+}
+function pushPreview(){
+  const w = game.contentWindow;
+  if(!w || !w.scribbleSetPreview) return;
+  const lines = grid.map(row=>row.join(''));
+  w.scribbleSetPreview({
+    map: lines,
+    arena: lines.length === ROWS && lines.every((row, i)=>row === SAMPLE[i]),
+    wind: edWind,
+    cannons: edCannons.map(cn=>({c:cn.c, r:cn.r, dir:cn.dir, period:4.5, phase:0})),
+    plats: edPlats.map((p, i)=>({x0:p.c0 * T, y0:p.r0 * T, x1:p.c1 * T, y1:p.r1 * T, w:p.w, period:4, phase:i * .3}))
+  });
+}
+function onCell(c, r){
+  if(brush === '>' || brush === '<'){
+    const dir = brush === '>' ? 1 : -1;
+    const i = edCannons.findIndex(x=>x.c === c && x.r === r);
+    if(i >= 0 && edCannons[i].dir === dir) edCannons.splice(i, 1);
+    else if(i >= 0) edCannons[i].dir = dir;
+    else edCannons.push({c, r, dir});
+  }else if(brush === 'P'){
+    if(!platStart) platStart = {c, r};
+    else{
+      const w = Math.max(1, parseFloat(platw.value) || 3);
+      edPlats.push({c0:platStart.c, r0:platStart.r, c1:c, r1:r, w});
+      platStart = null;
+    }
+    hint();
+  }else grid[r][c] = brush;
+  writeOut();
+}
+function cellSprite(c, r){
+  const ch = grid[r][c];
+  if(ch === '#') return SOLID.has(r > 0 ? grid[r - 1][c] : '.') ? 'tile' : 'tile_top';
+  return {B:'tile_brick',C:'tile_castle',S:'tile_stone',X:'tile_crate','=':'tile_bridge','~':'tile_bridge','^':'tile_spikes','*':'tile_top','_':'x_glass'}[ch] || null;
+}
+function paintGrid(){
+  const box = document.getElementById('grid');
+  box.innerHTML = '';
+  for(let r = 0;r < ROWS;r++) for(let c = 0;c < COLS;c++){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cell';
+    const key = cellSprite(c, r);
+    const im = key && img[key];
+    if(im) b.style.backgroundImage = 'url("' + im.src + '")';
+    const cn = edCannons.find(x=>x.c === c && x.r === r);
+    if(cn && img.cannon_small){
+      const mark = document.createElement('img');
+      mark.src = img.cannon_small.src;
+      mark.alt = '';
+      if(cn.dir < 0) mark.style.transform = 'scaleX(-1)';
+      b.appendChild(mark);
+    }
+    if(edPlats.some(p=>(p.c0 === c && p.r0 === r) || (p.c1 === c && p.r1 === r))) b.style.outline = '3px solid #3aa6dd';
+    if(platStart && platStart.c === c && platStart.r === r) b.style.outline = '3px solid #ffd23f';
+    b.onclick = ()=>onCell(c, r);
+    box.appendChild(b);
+  }
+  const placed = document.getElementById('placed');
+  placed.innerHTML = '';
+  edCannons.forEach((cn, i)=>{
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ghost';
+    b.textContent = '대포 ' + cn.c + ' ' + cn.r + (cn.dir > 0 ? ' >' : ' <');
+    b.onclick = ()=>{edCannons.splice(i, 1);writeOut();};
+    placed.appendChild(b);
+  });
+  edPlats.forEach((p, i)=>{
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ghost';
+    b.textContent = '발판 ' + p.c0 + ' ' + p.r0 + ' → ' + p.c1 + ' ' + p.r1;
+    b.onclick = ()=>{edPlats.splice(i, 1);writeOut();};
+    placed.appendChild(b);
+  });
+}
+function syncFromText(){
+  const rows = parse(src.value);
+  grid = [];
+  for(let r = 0;r < ROWS;r++){
+    const s = ((rows[r] || '').padEnd(COLS, '.')).slice(0, COLS);
+    grid.push(s.split(''));
+  }
+  edWind = false;edCannons = [];edPlats = [];platStart = null;
+  cleanLines(extra.value).forEach(s=>{
+    if(/^(바람|wind)$/i.test(s)){edWind = true;return;}
+    let m = s.match(/^(?:대포|cannon)\s+(-?\d+)\s+(-?\d+)\s+(\S+)/i);
+    if(m){const dir = DIR[m[3]];if(dir) edCannons.push({c:+m[1], r:+m[2], dir});return;}
+    m = s.match(/^(?:발판|plat)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/i);
+    if(m) edPlats.push({c0:+m[1], r0:+m[2], c1:+m[3], r1:+m[4], w:+m[5]});
+  });
+  document.getElementById('wind').classList.toggle('on', edWind);
+  writeOut();
 }
 const SWAY = [
   '....................',
@@ -369,17 +504,23 @@ const SWAY = [
   'BBBBB..........BBBBB'
 ];
 function quoted(lines){return lines.map(row=>"'" + row + "',").join('\n');}
-src.value = quoted(SAMPLE);
-src.addEventListener('input', render);
-extra.addEventListener('input', render);
-document.getElementById('sample').onclick = ()=>{src.value = quoted(SAMPLE);extra.value = '';render();};
-document.getElementById('fort').onclick = ()=>{src.value = quoted(FORT);extra.value = FORT_EXTRA;render();};
-document.getElementById('sway').onclick = ()=>{src.value = quoted(SWAY);extra.value = SWAY_EXTRA;render();};
-document.getElementById('clear').onclick = ()=>{src.value = Array.from({length:ROWS}, ()=>'.'.repeat(COLS)).join('\n');extra.value = '';render();};
-msg.textContent = '타일 불러오는 중';
-render();
-requestAnimationFrame(frame);
-fetch('index.html').then(r=>r.text()).then(text=>Promise.all(KEYS.map(k=>loadOne(text, k)))).then(()=>{legend();}).catch(()=>{msg.className = 'warn';msg.textContent = '타일 그림을 못 찾았어요. 칸 색으로 보여 줘요';});
+function loadMap(lines, ex){src.value = quoted(lines);extra.value = ex || '';syncFromText();}
+document.getElementById('wind').onclick = ()=>{edWind = !edWind;document.getElementById('wind').classList.toggle('on', edWind);writeOut();};
+document.getElementById('copy').onclick = ()=>{
+  const text = out.value;
+  const done = ()=>{const b = document.getElementById('copy');b.textContent = '복사됨';setTimeout(()=>{b.textContent = '복사';}, 1200);};
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(()=>{out.focus();out.select();document.execCommand('copy');done();});
+  else {out.focus();out.select();document.execCommand('copy');done();}
+};
+document.getElementById('sample').onclick = ()=>loadMap(SAMPLE, '');
+document.getElementById('fort').onclick = ()=>loadMap(FORT, FORT_EXTRA);
+document.getElementById('sway').onclick = ()=>loadMap(SWAY, SWAY_EXTRA);
+document.getElementById('clear').onclick = ()=>loadMap(Array.from({length:ROWS}, ()=>'.'.repeat(COLS)), '');
+buildPalette();
+hint();
+loadMap(SAMPLE, '');
+game.addEventListener('load', ()=>setTimeout(pushPreview, 400));
+fetch('index.html').then(r=>r.text()).then(text=>Promise.all(KEYS.map(k=>loadOne(text, k)))).then(()=>{buildPalette();paintGrid();}).catch(()=>{msg.className = 'warn';msg.textContent = '타일 그림을 못 찾았어요. 칸 색으로 보여 줘요';});
 </script>
 </body>
 </html>
