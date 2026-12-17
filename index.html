@@ -825,6 +825,8 @@ function placeSafe(p,x,y){
   p.x=Math.max(2,Math.min(W-p.w-2,sx));p.y=sy;return false;
 }
 function clampMapX(p){if(mode==='chaos')return;const minX=2,maxX=W-p.w-2;if(p.x<minX||p.x>maxX){p.x=Math.max(minX,Math.min(maxX,p.x));p.vx=0;}}
+function turretBox(tr){const h=tr.big?72:48;return{x:tr.x-24,y:tr.gy-h,w:48,h};}
+function hurtTurret(tr,dmg=1){tr.hp-=dmg;tr.flash=.15;fx('hit',tr.x,tr.gy-24);if(tr.hp<=0)tr.t=0;}
 
 /* ---------- 상태 ---------- */
 let state='title',paused=false,time=0,timeScale=1,slowT=0,hitstop=0,shakeT=0,shakeM=0;
@@ -1197,7 +1199,7 @@ class Player{
           if(ok&&t==='wrench'){sfx('clang',.6,.7);shake(.25,12);}
           if(ok&&d.chaos)chaosMelee(this,foe,t);
         }
-        for(const tr of turrets)if(isFoe(this,tr.owner)&&!this.hitDone.has(tr)&&overlap(hx,hy,d.reach,d.hh,tr.x-24,tr.gy-(tr.big?72:48),48,tr.big?72:48)){this.hitDone.add(tr);tr.hp--;tr.flash=.15;fx('hit',tr.x,tr.gy-24);sfx('clang',.5);}
+        for(const tr of turrets){const tb=turretBox(tr);if(isFoe(this,tr.owner)&&!this.hitDone.has(tr)&&overlap(hx,hy,d.reach,d.hh,tb.x,tb.y,tb.w,tb.h)){this.hitDone.add(tr);hurtTurret(tr,1);sfx('clang',.5);}}
         if(!this.ballHit&&ballOver(hx,hy,d.reach,d.hh)){this.ballHit=true;kickBall(this.face*d.kx*1.3,d.ky*1.2-180);}
         // 근접 공격으로 날아오는 탄 쳐내기
         if(t!=='punch')for(const s of shots)if(isFoe(this,s.owner)&&s.type!=='hook'&&overlap(hx,hy,d.reach,d.hh,s.x-s.r,s.y-s.r,s.r*2,s.r*2)){reflect(s,this);}
@@ -1322,7 +1324,7 @@ class Player{
     if(id==='twist'){for(const ph of[0,Math.PI])shots.push({type:'helix',x:this.cx+f*30,y:this.cy-6,vx:f*560,vy:0,g:0,r:11,owner:this,life:1.6,spin:0,ph,age:0});sfx('whirl',.5,1.6);}
     if(id==='glue'){const g=navAt(this.cx+f*120,this.y);if(!g){this.spCd=.3;sfx('nope',.4);return;}gluePool(g[0]*T+32,(g[1]+1)*T,230,5,this);sfx('splash',.6,.6);}
     if(id==='gear'){if(!this.ground){this.spCd=.3;sfx('nope',.4);return;}const mine=turrets.filter(q=>q.owner===this&&!q.big);if(mine.length>=2){mine[0].t=0;}
-      turrets.push({owner:this,x:this.cx+f*30,gy:this.y+this.h,t:8,cd:.8,hp:2,big:false,burst:0,bt:0,ang:f>0?0:Math.PI,flash:0});sfx('build',.7);fx('puff',this.cx+f*30,this.y+this.h-10);}}
+      turrets.push({owner:this,x:this.cx+f*30,gy:this.y+this.h,t:8,cd:.8,hp:1,big:false,burst:0,bt:0,ang:f>0?0:Math.PI,flash:0});sfx('build',.7);fx('puff',this.cx+f*30,this.y+this.h-10);}}
     if(id==='pen'){
       const air=!this.ground,r=air?Math.ceil((this.y+this.h-2)/T):Math.floor((this.y+this.h)/T)-2,c0=Math.floor(this.cx/T)+(air?0:this.face);let n=0;
       for(let c=c0-1;c<=c0+1;c++){if(c<0||c>=COLS||r<1||r>=ROWS||cell(c,r)!=='.')continue;if(allEnts().some(q=>!q.dead&&overlap(q.x,q.y,q.w,q.h,c*T,r*T,T,16)))continue;level.grid[r][c]='=';tempBlocks.push({c,r,t:5,age:0,ch:'='});n++;for(let k=0;k<3;k++)parts.push({k:'dot',c:INK,x:c*T+10+k*22,y:r*T+4,vx:0,vy:-30,g:0,r:3,life:.3,max:.3});}
@@ -1479,7 +1481,7 @@ class Player{
     if(id==='ice'){for(const g of foesOf(this)){g.slowT=Math.max(g.slowT,3);g.inv=0;hit(g,1,0,-200,g.cx);}zones.push({type:'snow',owner:this,t:3,max:3});sfx('magic',.8,.6);}
     if(id==='twist'){zones.push({type:'spiral',owner:this,t:3,a:0,et:0,arms:3});sfx('whirl',.8,.8);}
     if(id==='glue'){if(this.ground){const g=navAt(this.cx,this.y+this.h-4);if(g)glueSplash(this,this.cx,g[1]);}else{shots.push({type:'gluebomb',x:this.cx,y:this.cy,vx:0,vy:200,g:1600,r:20,owner:this,life:4,spin:0});sfx('throw',.6,.6);}}
-    if(id==='gear'){if(!this.ground){this.vy=Math.max(this.vy,300);}turrets.push({owner:this,x:this.cx,gy:this.ground?this.y+this.h:(()=>{const g=navAt(this.cx,this.y);return g?(g[1]+1)*T:this.y+this.h;})(),t:10,cd:.5,hp:4,big:true,burst:0,bt:0,ang:f>0?0:Math.PI,flash:0});sfx('build',.9,.6);shake(.2,6);}
+    if(id==='gear'){if(!this.ground){this.vy=Math.max(this.vy,300);}turrets.push({owner:this,x:this.cx,gy:this.ground?this.y+this.h:(()=>{const g=navAt(this.cx,this.y);return g?(g[1]+1)*T:this.y+this.h;})(),t:10,cd:.5,hp:2,big:true,burst:0,bt:0,ang:f>0?0:Math.PI,flash:0});sfx('build',.9,.6);shake(.2,6);}
     if(id==='pen'){
       for(const g of foesOf(this))zones.push({type:'scrawl',x:g.cx,y:g.cy,t:1,max:1,owner:this,target:g,seed:Math.random()*1e6|0});
       for(const q of shots)if(isFoe(this,q.owner)){q.life=0;q.boom=true;fx('puff',q.x,q.y);}
@@ -2416,6 +2418,18 @@ function world(rdt,inp){
     }
   }
   for(const p of allEnts()){
+    if(p.dead||p.vy<=150)continue;
+    for(const tr of turrets){
+      if(!isFoe(p,tr.owner))continue;
+      const tb=turretBox(tr),ox=Math.min(p.x+p.w,tb.x+tb.w)-Math.max(p.x,tb.x);
+      if(ox>10&&p.y+p.h>tb.y&&p.y+p.h-tb.y<(p.slam===2?40:24)){
+        const slam=p.slam===2||p.ch.id==='bounce';
+        if(p.anvilSlam){p.anvilLand();p.vy=-300;}else{p.vy=-740;p.jumping=false;p.slam=0;}
+        hurtTurret(tr,slam?2:1);sfx('stomp',.7);
+      }
+    }
+  }
+  for(const p of allEnts()){
     if(p.dead)continue;
     const c0=Math.floor(p.x/T),c1=Math.floor((p.x+p.w-1)/T),r0=Math.floor(p.y/T),r1=Math.floor((p.y+p.h-1)/T);
     let spiked=false;
@@ -2538,8 +2552,9 @@ function world(rdt,inp){
     if(tr.burst>0){tr.bt-=dt;if(tr.bt<=0){tr.bt=.12;tr.burst--;fire();}}
     else if(tg&&tr.cd<=0){tr.cd=tr.big?1.5:1.4;fire();}
     tr.recoil=Math.max(0,(tr.recoil||0)-dt);
-    for(const q of shots)if(q.life>0&&isFoe(tr.owner,q.owner)&&q.type!=='mine'&&overlap(q.x-q.r,q.y-q.r,q.r*2,q.r*2,tr.x-24,tr.gy-(tr.big?72:48),48,tr.big?72:48)){q.life=0;q.boom=true;tr.hp--;tr.flash=.15;fx('hit',tr.x,tr.gy-24);}
-    if(tr.hp<=0)tr.t=0;if(tr.t<=0){fx('puff',tr.x,tr.gy-24);sfx('break',.5,1.2);}}
+    const tb=turretBox(tr);
+    for(const q of shots)if(q.life>0&&isFoe(tr.owner,q.owner)&&q.type!=='mine'&&overlap(q.x-q.r,q.y-q.r,q.r*2,q.r*2,tb.x,tb.y,tb.w,tb.h)){q.life=0;q.boom=true;hurtTurret(tr,1);}
+    if(tr.t<=0){fx('puff',tr.x,tr.gy-24);sfx('break',.5,1.2);}}
   turrets=turrets.filter(tr=>tr.t>0);
   for(const cl of clones){cl.t-=dt;cl.punchT=Math.max(0,cl.punchT-dt);if(cl.owner.dead){cl.t=0;cl.quiet=true;}
     cl.autoT=(cl.autoT||.3)-dt;if(cl.t>0&&cl.autoT<=0&&state==='play'){for(const f of foesOf(cl.owner))if(!f.dead&&Math.abs(f.cx-cl.x)<78&&f.y+f.h>cl.y-80&&f.y<cl.y){cl.face=Math.sign(f.cx-cl.x)||cl.face;cl.punchT=.2;cl.autoT=.75;hit(f,1,cl.face*460,-280,cl.x);sfx('swing',.3,1.4);break;}}
@@ -2791,7 +2806,7 @@ function render(){
   for(const tr of turrets){if(tr.t<1.2&&Math.floor(tr.t*10)%2)continue;const k=tr.big?1.5:1,o=tr.owner;ctx.save();ctx.translate(tr.x,tr.gy);
     ctx.save();ctx.translate(0,-(tr.big?58:40));ctx.rotate(tr.ang);ctx.translate(-(tr.recoil||0)*40,0);styled(()=>{ctx.beginPath();ctx.roundRect?ctx.roundRect(0,-7*k,30*k,14*k,5*k):ctx.rect(0,-7*k,30*k,14*k);},tr.big?'#6b7280':'#9aa3ad',.55*k);ctx.restore();
     if(tr.flash>0)ctx.globalAlpha=.5;img(o.bodyName,-26*k,-52*k,52*k,52*k);ctx.globalAlpha=1;
-    ctx.fillStyle=INK;for(let h=0;h<(tr.big?4:2);h++){ctx.beginPath();ctx.arc(-((tr.big?4:2)-1)*6+h*12,-(tr.big?86:62),4,0,7);ctx.fillStyle=h<tr.hp?'#e8505b':'#cfcfcf';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=INK;ctx.stroke();}
+    const thp=tr.big?2:1;ctx.fillStyle=INK;for(let h=0;h<thp;h++){ctx.beginPath();ctx.arc(-(thp-1)*6+h*12,-(tr.big?86:62),4,0,7);ctx.fillStyle=h<tr.hp?'#e8505b':'#cfcfcf';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=INK;ctx.stroke();}
     ctx.restore();}
   for(const cl of clones){if(cl.t<1&&Math.floor(cl.t*10)%2)continue;const o=cl.owner;ctx.save();ctx.translate(cl.x,cl.y);ctx.globalAlpha=.22+.06*Math.sin(time*6);ctx.beginPath();ctx.ellipse(0,-30,40,44,0,0,7);ctx.fillStyle=o.color;ctx.fill();ctx.globalAlpha=.6;if(Math.random()<.15)parts.push({k:'dot',c:o.color,x:cl.x+(Math.random()-.5)*40,y:cl.y-10,vx:0,vy:-50,g:0,r:3,life:.5,max:.5});img(o.handName,-o.w/2-14-32,-26-32);img(o.bodyName,-32,-63);img(o.handName,cl.face*(cl.punchT>0?56:26)-32,-28-32);ctx.restore();}
   for(const p of players)if(!p.dead&&p.ch.id==='clock'&&p.sp2Cd<=0&&p.hist.length>=20){const e=p.hist[Math.max(0,p.hist.length-120)];ctx.save();ctx.globalAlpha=.22;img(p.bodyName,e[0]-12,e[1]-7,64,64);ctx.restore();}

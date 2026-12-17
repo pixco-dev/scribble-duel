@@ -825,6 +825,8 @@ function placeSafe(p,x,y){
   p.x=Math.max(2,Math.min(W-p.w-2,sx));p.y=sy;return false;
 }
 function clampMapX(p){if(mode==='chaos')return;const minX=2,maxX=W-p.w-2;if(p.x<minX||p.x>maxX){p.x=Math.max(minX,Math.min(maxX,p.x));p.vx=0;}}
+function turretBox(tr){const h=tr.big?72:48;return{x:tr.x-24,y:tr.gy-h,w:48,h};}
+function hurtTurret(tr,dmg=1){tr.hp-=dmg;tr.flash=.15;fx('hit',tr.x,tr.gy-24);if(tr.hp<=0)tr.t=0;}
 
 /* ---------- 상태 ---------- */
 let state='title',paused=false,time=0,timeScale=1,slowT=0,hitstop=0,shakeT=0,shakeM=0;
@@ -1197,7 +1199,7 @@ class Player{
           if(ok&&t==='wrench'){sfx('clang',.6,.7);shake(.25,12);}
           if(ok&&d.chaos)chaosMelee(this,foe,t);
         }
-        for(const tr of turrets)if(isFoe(this,tr.owner)&&!this.hitDone.has(tr)&&overlap(hx,hy,d.reach,d.hh,tr.x-24,tr.gy-(tr.big?72:48),48,tr.big?72:48)){this.hitDone.add(tr);tr.hp--;tr.flash=.15;fx('hit',tr.x,tr.gy-24);sfx('clang',.5);}
+        for(const tr of turrets){const tb=turretBox(tr);if(isFoe(this,tr.owner)&&!this.hitDone.has(tr)&&overlap(hx,hy,d.reach,d.hh,tb.x,tb.y,tb.w,tb.h)){this.hitDone.add(tr);hurtTurret(tr,1);sfx('clang',.5);}}
         if(!this.ballHit&&ballOver(hx,hy,d.reach,d.hh)){this.ballHit=true;kickBall(this.face*d.kx*1.3,d.ky*1.2-180);}
         // 근접 공격으로 날아오는 탄 쳐내기
         if(t!=='punch')for(const s of shots)if(isFoe(this,s.owner)&&s.type!=='hook'&&overlap(hx,hy,d.reach,d.hh,s.x-s.r,s.y-s.r,s.r*2,s.r*2)){reflect(s,this);}
@@ -1322,7 +1324,7 @@ class Player{
     if(id==='twist'){for(const ph of[0,Math.PI])shots.push({type:'helix',x:this.cx+f*30,y:this.cy-6,vx:f*560,vy:0,g:0,r:11,owner:this,life:1.6,spin:0,ph,age:0});sfx('whirl',.5,1.6);}
     if(id==='glue'){const g=navAt(this.cx+f*120,this.y);if(!g){this.spCd=.3;sfx('nope',.4);return;}gluePool(g[0]*T+32,(g[1]+1)*T,230,5,this);sfx('splash',.6,.6);}
     if(id==='gear'){if(!this.ground){this.spCd=.3;sfx('nope',.4);return;}const mine=turrets.filter(q=>q.owner===this&&!q.big);if(mine.length>=2){mine[0].t=0;}
-      turrets.push({owner:this,x:this.cx+f*30,gy:this.y+this.h,t:8,cd:.8,hp:2,big:false,burst:0,bt:0,ang:f>0?0:Math.PI,flash:0});sfx('build',.7);fx('puff',this.cx+f*30,this.y+this.h-10);}}
+      turrets.push({owner:this,x:this.cx+f*30,gy:this.y+this.h,t:8,cd:.8,hp:1,big:false,burst:0,bt:0,ang:f>0?0:Math.PI,flash:0});sfx('build',.7);fx('puff',this.cx+f*30,this.y+this.h-10);}}
     if(id==='pen'){
       const air=!this.ground,r=air?Math.ceil((this.y+this.h-2)/T):Math.floor((this.y+this.h)/T)-2,c0=Math.floor(this.cx/T)+(air?0:this.face);let n=0;
       for(let c=c0-1;c<=c0+1;c++){if(c<0||c>=COLS||r<1||r>=ROWS||cell(c,r)!=='.')continue;if(allEnts().some(q=>!q.dead&&overlap(q.x,q.y,q.w,q.h,c*T,r*T,T,16)))continue;level.grid[r][c]='=';tempBlocks.push({c,r,t:5,age:0,ch:'='});n++;for(let k=0;k<3;k++)parts.push({k:'dot',c:INK,x:c*T+10+k*22,y:r*T+4,vx:0,vy:-30,g:0,r:3,life:.3,max:.3});}
@@ -1479,7 +1481,7 @@ class Player{
     if(id==='ice'){for(const g of foesOf(this)){g.slowT=Math.max(g.slowT,3);g.inv=0;hit(g,1,0,-200,g.cx);}zones.push({type:'snow',owner:this,t:3,max:3});sfx('magic',.8,.6);}
     if(id==='twist'){zones.push({type:'spiral',owner:this,t:3,a:0,et:0,arms:3});sfx('whirl',.8,.8);}
     if(id==='glue'){if(this.ground){const g=navAt(this.cx,this.y+this.h-4);if(g)glueSplash(this,this.cx,g[1]);}else{shots.push({type:'gluebomb',x:this.cx,y:this.cy,vx:0,vy:200,g:1600,r:20,owner:this,life:4,spin:0});sfx('throw',.6,.6);}}
-    if(id==='gear'){if(!this.ground){this.vy=Math.max(this.vy,300);}turrets.push({owner:this,x:this.cx,gy:this.ground?this.y+this.h:(()=>{const g=navAt(this.cx,this.y);return g?(g[1]+1)*T:this.y+this.h;})(),t:10,cd:.5,hp:4,big:true,burst:0,bt:0,ang:f>0?0:Math.PI,flash:0});sfx('build',.9,.6);shake(.2,6);}
+    if(id==='gear'){if(!this.ground){this.vy=Math.max(this.vy,300);}turrets.push({owner:this,x:this.cx,gy:this.ground?this.y+this.h:(()=>{const g=navAt(this.cx,this.y);return g?(g[1]+1)*T:this.y+this.h;})(),t:10,cd:.5,hp:2,big:true,burst:0,bt:0,ang:f>0?0:Math.PI,flash:0});sfx('build',.9,.6);shake(.2,6);}
     if(id==='pen'){
       for(const g of foesOf(this))zones.push({type:'scrawl',x:g.cx,y:g.cy,t:1,max:1,owner:this,target:g,seed:Math.random()*1e6|0});
       for(const q of shots)if(isFoe(this,q.owner)){q.life=0;q.boom=true;fx('puff',q.x,q.y);}
@@ -2413,6 +2415,18 @@ function world(rdt,inp){
     if(!stomped&&a.dashT<=0&&b.dashT<=0&&!(a.slashT>0)&&!(b.slashT>0)&&overlap(a.x,a.y,a.w,a.h,b.x,b.y,b.w,b.h)){
       const ox=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),s=a.cx<b.cx?-1:1;
       a.moveX(s*ox/2);b.moveX(-s*ox/2);
+    }
+  }
+  for(const p of allEnts()){
+    if(p.dead||p.vy<=150)continue;
+    for(const tr of turrets){
+      if(!isFoe(p,tr.owner))continue;
+      const tb=turretBox(tr),ox=Math.min(p.x+p.w,tb.x+tb.w)-Math.max(p.x,tb.x);
+      if(ox>10&&p.y+p.h>tb.y&&p.y+p.h-tb.y<(p.slam===2?40:24)){
+        const slam=p.slam===2||p.ch.id==='bounce';
+        if(p.anvilSlam){p.anvilLand();p.vy=-300;}else{p.vy=-740;p.jumping=false;p.slam=0;}
+        hurtTurret(tr,slam?2:1);sfx('stomp',.7);
+      }
     }
   }
   for(const p of allEnts()){
