@@ -911,15 +911,40 @@ const EDEF={
   sword:{name:'칼잡이',base:'x_rect_red',hand:'Red',skin:11,hp:3,spd:.82,jump:1,weight:1,weapon:'sword'},
   archer:{name:'궁수',base:'character_roundRed',hand:'Red',skin:4,hp:2,spd:.78,jump:1,weight:.9,weapon:'bow'},
   bomber:{name:'폭탄병',base:'x_round_red',hand:'Red',skin:7,hp:3,spd:.7,jump:.95,weight:1.2,skill:'bomb',cd:3.8},
+  spear:{name:'창병',base:'x_rect_green',hand:'Green',skin:5,hp:3,spd:.8,jump:1,weight:1.05,weapon:'spear'},
+  dasher:{name:'돌격병',base:'character_squareRed',hand:'Red',skin:8,hp:3,spd:1,jump:1,weight:1,skill:'dash',cd:4.2},
+  gunner:{name:'사수',base:'x_rect_purple',hand:'Purple',skin:2,hp:2,spd:.74,jump:.95,weight:.95,weapon:'gun'},
+  spiker:{name:'가시',base:'n_triangle',hand:'Red',skin:8,hp:2,spd:.9,jump:1.02,weight:.9,skill:'spike',cd:3.4},
+  blaster:{name:'광선',base:'x_round_yellow',hand:'Yellow',skin:7,hp:3,spd:.76,jump:.95,weight:1.1,weapon:'blaster'},
+  fire:{name:'불꽃',base:'n_fire',hand:'Yellow',skin:7,hp:3,spd:.88,jump:1,weight:1,skill:'fire',cd:3.2},
+  ice:{name:'얼음',base:'n_ice',hand:'Red',skin:3,hp:3,spd:.84,jump:1,weight:1.05,skill:'ice',cd:3.4},
+  bolt:{name:'벼락',base:'x_rect_yellow',hand:'Yellow',skin:8,hp:2,spd:.92,jump:1.02,weight:.85,skill:'bolt',cd:4.2},
+  hook:{name:'갈고리',base:'character_roundPurple',hand:'Purple',skin:10,hp:3,spd:.9,jump:1,weight:1,skill:'hook',cd:4.4},
+  bubble:{name:'비눗방울',base:'n_bubble',hand:'Purple',skin:4,hp:2,spd:.86,jump:1.04,weight:.9,skill:'bubble',cd:4},
+  quake:{name:'지진',base:'character_roundYellow',hand:'Yellow',skin:8,hp:4,spd:.8,jump:.96,weight:1.35,skill:'quake',cd:5},
   boss:{name:'대장',base:'x_round_purple',hand:'Purple',skin:2,hp:14,spd:.78,jump:.95,weight:2.2,weapon:'wrench',skill:'quake',cd:5,big:true}
 };
 const BOSSES={
   hammer:{name:'망치 대장',list:[{base:'x_round_purple',hand:'Purple',skin:2,hp:16,spd:.78,jump:.95,weight:2.2,weapon:'wrench',skill:'quake',cd:5,big:true}]},
   cannon:{name:'포격 장군',list:[{base:'character_squareRed',hand:'Red',skin:11,hp:18,spd:.6,jump:.9,weight:2.4,weapon:'cannon',big:true}]},
   mage:{name:'번개 마법사',list:[{base:'character_roundPurple',hand:'Purple',skin:10,hp:14,spd:.85,jump:1.05,weight:1.3,weapon:'bow'}]},
-  twins:{name:'쌍둥이 기사',list:[{base:'x_rect_red',hand:'Red',skin:1,hp:9,spd:1,jump:1,weight:1.3,weapon:'sword'},{base:'x_rect_red',hand:'Red',skin:9,hp:9,spd:1,jump:1,weight:1.3,weapon:'spear'}]}
+  twins:{name:'쌍둥이 기사',list:[{base:'x_rect_red',hand:'Red',skin:1,hp:9,spd:1,jump:1,weight:1.3,weapon:'sword'},{base:'x_rect_red',hand:'Red',skin:9,hp:9,spd:1,jump:1,weight:1.3,weapon:'spear'}]},
+  spike:{name:'가시 창병',list:[{base:'n_triangle',hand:'Red',skin:8,hp:16,spd:.72,jump:.95,weight:1.5,big:true}]},
+  flame:{name:'화염 술사',list:[{base:'n_fire',hand:'Yellow',skin:7,hp:17,spd:.7,jump:.95,weight:1.4,big:true}]},
+  frost:{name:'서리 기사',list:[{base:'n_ice',hand:'Red',skin:3,hp:16,spd:.68,jump:.95,weight:1.45,big:true}]},
+  hook:{name:'갈고리 대장',list:[{base:'character_roundPurple',hand:'Purple',skin:10,hp:15,spd:.82,jump:1,weight:1.2,big:true}]},
+  bubble:{name:'비눗방울 마술사',list:[{base:'n_bubble',hand:'Purple',skin:4,hp:14,spd:.8,jump:1.02,weight:1.1,big:true}]},
+  saw:{name:'톱날 대장',list:[{base:'character_squareRed',hand:'Red',skin:12,hp:16,spd:.74,jump:.95,weight:1.35,big:true}]},
+  boulder:{name:'바위 거인',list:[{base:'n_rock',hand:'Red',skin:12,hp:18,spd:.62,jump:.9,weight:2.2,big:true}]},
+  storm:{name:'천둥 사제',list:[{base:'x_rect_yellow',hand:'Yellow',skin:7,hp:15,spd:.76,jump:1,weight:1.2,big:true}]},
+  helix:{name:'나선 마법사',list:[{base:'n_twist',hand:'Red',skin:11,hp:15,spd:.78,jump:1,weight:1.15,big:true}]},
+  tide:{name:'물결 기사',list:[{base:'n_drop',hand:'Purple',skin:3,hp:16,spd:.74,jump:.98,weight:1.3,big:true}]},
+  shade:{name:'그림자 술사',list:[{base:'n_clone',hand:'Purple',skin:10,hp:14,spd:.8,jump:1,weight:1.1,big:true}]},
+  smith:{name:'포탑 기술자',list:[{base:'n_gear',hand:'Red',skin:1,hp:16,spd:.7,jump:.95,weight:1.4,big:true}]},
+  charger:{name:'돌진 대장',list:[{base:'character_squareRed',hand:'Red',skin:8,hp:16,spd:.9,jump:1,weight:1.25,big:true}]},
+  quake:{name:'땅울림 거인',list:[{base:'character_roundYellow',hand:'Yellow',skin:11,hp:18,spd:.64,jump:.92,weight:2.1,big:true}]}
 };
-const BOSS_ORDER=['hammer','cannon','mage','twins'];
+const BOSS_ORDER=['hammer','cannon','mage','twins','spike','flame','frost','hook','bubble','saw','boulder','storm','helix','tide','shade','smith','charger','quake'];
 function makeEnemy(d,type,x){
   const ch={id:d.skill||'none',name:d.name||type,body:d.base,hand:d.hand,color:'#888',spd:d.spd,jump:d.jump,weight:d.weight,cd:d.cd||99,cd2:99};
   const e=new Player(100+(enemySeq++),ch);e.setSkin(d.skin);e.reset(0,1);
@@ -964,10 +989,72 @@ function bossThink(e,dt){
   if(e.boss==='twins'){
     if(e.bt1<=0){e.bt1=(e.rageT>0?2.4:4.5)+Math.random();if(Math.abs(foe.cx-e.cx)<560&&Math.abs(foe.cy-e.cy)<100&&pathSafe(e,f,5)){e.face=f;e.dashT=.28;e.dashHit=new Set();sfx('dash',.6,1.1);}}
   }
+  if(e.boss==='spike'){
+    if(e.bt1<=0){e.bt1=half?2.6:4;e.face=f;const n=half?7:5;
+      for(let k=0;k<n;k++){const a=-.5+(k/(n-1));shots.push({type:'star',dmg:1,x:e.cx+f*28,y:e.cy-8,vx:f*820*Math.cos(a),vy:820*Math.sin(a),g:180,r:10,owner:e,life:1.4,spin:0});}
+      sfx('throw',.6,1.2);}
+  }
+  if(e.boss==='flame'){
+    if(e.bt1<=0){e.bt1=half?2.8:4.2;e.face=f;const n=half?5:3;
+      for(let k=0;k<n;k++){const a=(k-(n-1)/2)*.22;shots.push({type:'fireball',dmg:1,x:e.cx+f*30,y:e.cy-6,vx:f*700*Math.cos(a),vy:700*Math.sin(a),g:0,r:13,owner:e,life:1.5,spin:0});}
+      sfx('blaster',.55,.7);}
+  }
+  if(e.boss==='frost'){
+    if(e.bt1<=0){e.bt1=half?3:4.4;e.face=f;
+      for(const a of[-.28,0,.28])shots.push({type:'iceshot',dmg:1,x:e.cx+f*30,y:e.cy-6,vx:f*640*Math.cos(a),vy:640*Math.sin(a),g:0,r:12,owner:e,life:1.5,spin:0});
+      if(half)for(const p of players)if(!p.dead&&Math.hypot(p.cx-e.cx,p.cy-e.cy)<280)p.slowT=Math.max(p.slowT,2);
+      sfx('magic',.6,.7);}
+  }
+  if(e.boss==='hook'){
+    if(e.bt1<=0){e.bt1=half?3.2:4.8;e.face=f;e.hookOut=true;
+      for(const a of(half?[-.18,0,.18]:[0]))shots.push({type:'hook',x:e.cx+f*30,y:e.cy-6,vx:f*1300*Math.cos(a),vy:1300*Math.sin(a),g:0,r:16,owner:e,life:.45});
+      sfx('throw',.7,1.1);}
+  }
+  if(e.boss==='bubble'){
+    if(e.bt1<=0){e.bt1=half?3:4.4;e.face=f;const n=half?6:4;
+      for(let k=0;k<n;k++){const a=-.6+(k/(n-1))*1.2;shots.push({type:'bubbleshot',x:e.cx+f*24,y:e.cy-10,vx:f*420*Math.cos(a),vy:420*Math.sin(a)-40,g:0,r:14,owner:e,life:2.2,spin:0});}
+      sfx('magic',.45,1.5);}
+  }
+  if(e.boss==='saw'){
+    if(e.bt1<=0){e.bt1=half?2.8:4;e.face=f;
+      for(const a of(half?[-.35,0,.35]:[0]))shots.push({type:'saw',dmg:1,x:e.cx+f*30,y:e.cy-8,vx:f*700*Math.cos(a),vy:700*Math.sin(a)-80,g:1500,r:20,owner:e,life:3,spin:0});
+      sfx('saw',.6,1);}
+  }
+  if(e.boss==='boulder'){
+    if(e.bt1<=0){e.bt1=half?3:4.4;e.face=f;shots.push({type:'boulder',dmg:1,x:e.cx+f*42,y:e.cy-8,vx:f*(half?860:740),vy:-160,g:1500,r:half?30:26,owner:e,life:3.5,spin:0,bounced:0});sfx('roll',.8);}
+  }
+  if(e.boss==='storm'){
+    if(e.bt1<=0){e.bt1=half?3.2:4.6;sfx('teleport',.5,1.4);const n=half?6:4;
+      for(let k=1;k<=n;k++){const x=e.cx+(foe.cx-e.cx)*(k/(n+1));later(k*.12,()=>{if(e.dead)return;bolts.push({x,t:.65,flash:0,owner:e,dmg:1,seed:Math.random()*1e6|0});});}}
+  }
+  if(e.boss==='helix'){
+    if(e.bt1<=0){e.bt1=half?2.4:3.6;e.face=f;const n=half?2:1;
+      for(let k=0;k<n;k++)shots.push({type:'helix',x:e.cx+f*30,y:e.cy-6,vx:f*560,vy:0,g:0,r:11,owner:e,life:1.6,spin:0,ph:k*Math.PI,age:0});
+      sfx('throw',.5,1.3);}
+  }
+  if(e.boss==='tide'){
+    if(e.bt1<=0){e.bt1=half?3.6:5;e.face=f;zones.push({type:'wave',x:e.cx+f*20,gy:e.y+e.h,vx:f*(half?720:620),t:2.4,owner:e,tick:0,w:half?120:96,hit:new Set()});sfx('wave',.7,.6);}
+  }
+  if(e.boss==='shade'){
+    if(e.bt1<=0){e.bt1=half?5:7;const room=8-enemies.filter(q=>q!==e&&!q.dead&&!q.boss).length;const n=Math.max(0,Math.min(half?3:2,room));
+      for(let k=0;k<n;k++)makeEnemy(EDEF.grunt,'grunt',spawnX());if(n)sfx('magic',.5,.8);}
+  }
+  if(e.boss==='smith'){
+    if(e.bt1<=0){e.bt1=half?6:8;const cap=half?2:1;const mine=turrets.filter(q=>q.owner===e);
+      while(mine.length>=cap)mine.shift().t=0;
+      for(let k=0;k<cap;k++){const dir=k?-f:f;turrets.push({owner:e,x:Math.max(48,Math.min(W-48,e.cx+dir*40)),gy:e.y+e.h,t:8,cd:.85,hp:1,big:false,burst:0,bt:0,ang:dir>0?0:Math.PI,flash:0});}
+      sfx('build',.7);}
+  }
+  if(e.boss==='charger'){
+    if(e.bt1<=0){e.bt1=half?2:3.2;if(Math.abs(foe.cx-e.cx)<700&&e.ground&&pathSafe(e,f,4)){e.face=f;e.dashT=.36;e.dashHit=new Set();e.dashDmg=half?2:1;sfx('dash',.75,.75);}}
+  }
+  if(e.boss==='quake'){
+    if(e.bt1<=0){e.bt1=half?3:4.6;shockwave(e,half?280:210,1,half?1100:860);sfx('quake',.75);}
+  }
 }
 function startWave(n){
   wave=n;bannerT=2;bannerS='웨이브 '+n;sfx('go',.6);
-  const pool=['grunt'];if(n>=2)pool.push('sword');if(n>=3)pool.push('archer');if(n>=4)pool.push('bomber');
+  const pool=['grunt'];if(n>=2)pool.push('sword');if(n>=3)pool.push('archer');if(n>=4)pool.push('bomber');if(n>=50)pool.push('spear','dasher','gunner','spiker','blaster','fire','ice','bolt','hook','bubble','quake');
   waveQueue=[];const boss=n%5===0,cnt=boss?Math.min(1+n/5*2,6):Math.min(2+n,9);for(let k=0;k<cnt;k++)waveQueue.push(pool[Math.random()*pool.length|0]);
   if(boss)waveQueue.unshift('boss:'+BOSS_ORDER[(n/5-1)%BOSS_ORDER.length]);
   waveSpawnT=.3;
