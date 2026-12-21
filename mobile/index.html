@@ -845,13 +845,12 @@ let players=[],items=[],shots=[],parts=[],clouds=[],wins=[0,0],round=0,countT=0,
 let pick=[{cur:0,lock:false,skin:0},{cur:1,lock:false,skin:0}],selReadyT=0,tempBlocks=[],bolts=[],zones=[],timers=[],ultFx=null,clones=[],turrets=[],timeStopT=0,flashT=0,enemies=[],enemySeq=0,wave=0,kills=0,waveQueue=[],waveSpawnT=0,inBreak=false,waveBreak=0,bannerT=0,bannerS='',cpuOpt=0;
 const cpu={on:false,level:1};
 let coopBest=0;try{coopBest=+localStorage.getItem('scribbleDuelCoopBest')||0;}catch(e){}
-/* 무기 난장판은 나중에 다시 넣을 예정: 아래 항목을 MODES 안에 넣으면 다시 켜짐
-   {id:'chaos',name:'무기 난장판',desc:'맞을수록 %가 올라 멀리 날아가요. 이상한 무기로 90초 동안 더 많이 날려 보내면 승리!'}, */
 const MODES=[
   {id:'battle',name:'대전',desc:'하트를 다 깎거나 떨어뜨리면 승리. 3라운드 먼저 이기면 끝.'},
   {id:'crown',name:'왕관 쟁탈',desc:'왕관을 30초 먼저 쓰면 승리. 맞으면 떨어뜨려요.'},
   {id:'coin',name:'코인 모으기',desc:'90초 동안 동전을 더 많이 모으면 승리.'},
   {id:'soccer',name:'낙서 축구',desc:'공을 상대 골대에 넣어요. 먼저 5골이면 승리.'},
+  {id:'chaos',name:'무기 난장판',desc:'맞을수록 %가 올라 멀리 날아가요. 이상한 무기로 90초 동안 더 많이 날려 보내면 승리!'},
   {id:'coop',name:'협동 생존',desc:'둘이 한 편이 되어 몰려오는 적을 막아요.'},
   {id:'train',name:'훈련장',desc:'스킬·궁 상시 준비. 쓰러져도 다시 일어나요.'}
 ];
@@ -3252,7 +3251,7 @@ function drawModeSelect(){
     if(m.id==='coop'){drawCharIcon(CHARS[0],cx-34,y+88+b,.8);drawCharIcon(CHARS[1],cx+34,y+88-b,.8);}
     if(m.id==='train'){const blade=CHARS.find(c=>c.id==='blade')||CHARS[0];drawCharIcon(blade,cx,y+92+b,1.15);}
     text(m.name,cx,y+168,34,INK,'center',true,700);
-    wrapText(m.desc,x+16,y+210,cw-32,cw>180?21:19,'#444440',cw>180?28:26);
+    wrapText(m.desc,x+16,y+206,cw-32,cw>180?21:19,'#444440',cw>180?28:22);
   });
   const sel=cpuOpt>0;sketchRect(W/2-250,512,500,56,sel?INK:'#f7f7f4',3,90);
   text(CPU_OPTS[cpuOpt],W/2,541,32,sel?PAPER:INK,'center',false);
