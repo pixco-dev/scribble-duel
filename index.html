@@ -3297,20 +3297,36 @@ function drawControls(){
     rules.forEach((r,k)=>text(r,W/2,170+k*50,28,INK,'center',true,400,W-80));
     text('확인이나 뒤로 버튼을 누르면 돌아가요',W/2,H-34,28,GREY,'center',true,400);return;
   }
-  const cards=[0,1].map(i=>{const atk=K(i,'atk'),sp=K(i,'sp');return{i,x:i?700:96,keys:[K(i,'up'),K(i,'left'),K(i,'down'),K(i,'right')],atk,sp,aw:atk.length>1?100:52,sw:sp.length>1?100:52};});
-  for(const c of cards){
-    const x=c.x,y=130,col=c.i?'#9179ff':'#fc5c65';
-    text(c.i?'2P':'1P',x,y+18,44,col,'left');
-    keycap(c.keys[0],x+64,y+52);keycap(c.keys[1],x+8,y+108);keycap(c.keys[2],x+64,y+108);keycap(c.keys[3],x+120,y+108);
-    text('이동과 점프',x+90,y+182,26,INK,'center',true,400);
-    let px=x+196;
-    for(const [lab,a] of [['공격','atk'],['특수기','sp'],['두 번째','sp2'],['궁극기','ult']]){
-      const kl=K(c.i,a),w=kl.length>1?100:52;keycap(kl,px,y+108,w,kl.length>1?24:30);text(lab,px+w/2,y+182,24,INK,'center',true,400);px+=Math.max(w,72)+16;
+  const capW=label=>{ctx.font=`400 24px ${FONT}`;return Math.max(52,Math.min(112,Math.ceil(ctx.measureText(String(label)).width)+26));};
+  const pads=[0,1].map(i=>{
+    const keys={up:K(i,'up'),left:K(i,'left'),down:K(i,'down'),right:K(i,'right')};
+    const mw=Math.max(capW(keys.up),capW(keys.left),capW(keys.down),capW(keys.right));
+    const acts=[['공격','atk'],['특수기','sp'],['두 번째','sp2'],['궁극기','ult']].map(([lab,a])=>{const key=K(i,a),w=capW(key);return{lab,key,w,slot:Math.max(w,70)};});
+    const moveW=mw*3+16,actW=acts.reduce((s,a,n)=>s+a.slot+(n?12:0),0);
+    return{i,keys,mw,acts,moveW,total:moveW+20+actW};
+  });
+  const span=pads[0].total+pads[1].total+40;
+  let x=Math.max(24,(W-span)/2);
+  const y=126;
+  for(const p of pads){
+    const col=p.i?'#9179ff':'#fc5c65',step=p.mw+8;
+    text(p.i?'2P':'1P',x,y+18,44,col,'left');
+    keycap(p.keys.up,x+8+step,y+52,p.mw,p.mw>64?22:28);
+    keycap(p.keys.left,x+8,y+108,p.mw,p.mw>64?22:28);
+    keycap(p.keys.down,x+8+step,y+108,p.mw,p.mw>64?22:28);
+    keycap(p.keys.right,x+8+step*2,y+108,p.mw,p.mw>64?22:28);
+    text('이동과 점프',x+8+p.moveW/2,y+182,26,INK,'center',true,400);
+    let px=x+p.moveW+20;
+    for(const a of p.acts){
+      keycap(a.key,px+(a.slot-a.w)/2,y+108,a.w,a.w>72?22:28);
+      text(a.lab,px+a.slot/2,y+182,24,INK,'center',true,400);
+      px+=a.slot+12;
     }
+    x+=p.total+40;
   }
   const rules=['빈손일 때 무기에 닿으면 주워요.','아래 + 공격: 들고 있는 무기 던지기','아래: 얇은 발판 아래로 내려가기','특수기는 게이지가 다 차면 쓸 수 있어요.','궁극기는 화면 위 궁극기 게이지가 꽉 차야 쓸 수 있어요.','하트를 다 깎거나 맵 밖으로 떨어뜨리면 라운드 승리, 먼저 3라운드를 이기면 끝','캐릭터 고르기에서 두 번째 스킬, 궁극기 키로 색을 바꿀 수 있어요. 키는 키 설정에서 바꿔요.','M 소리 끄기     P 일시정지     Q 화질     게임패드도 됩니다'];
-  rules.forEach((r,k)=>text(r,W/2,356+k*38,26,INK,'center',true,400));
-  text('공격 키나 Esc를 누르면 돌아가요',W/2,H-34,28,GREY,'center',true,400);
+  rules.forEach((r,k)=>text(r,W/2,348+k*36,26,INK,'center',true,400,W-64));
+  text('공격 키나 Esc를 누르면 돌아가요',W/2,H-46,28,GREY,'center',true,400);
 }
 function drawSelect(){
   boilText('캐릭터 고르기',W/2,36,54,INK);
